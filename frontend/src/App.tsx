@@ -7,6 +7,9 @@ import GradientDescent from "./pages/GradientDescent";
 import Inference from "./pages/Inference";
 import Train from "./pages/Train";
 import Evaluation from "./pages/Evaluation";
+import UnsupervisedIntro from "./pages/UnsupervisedIntro";
+import Clustering from "./pages/Clustering";
+import DimensionalityReduction from "./pages/DimensionalityReduction";
 import History from "./pages/History";
 import NeuralNetwork from "./pages/NeuralNetwork";
 import { NavProvider } from "./navigation";
@@ -22,6 +25,9 @@ const PAGES: Record<PageId, React.FC> = {
   inference: Inference,
   "neural-network": NeuralNetwork,
   evaluation: Evaluation,
+  "unsupervised-intro": UnsupervisedIntro,
+  clustering: Clustering,
+  "dimensionality-reduction": DimensionalityReduction,
   visualizer: Visualizer,
 };
 

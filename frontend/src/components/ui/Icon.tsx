@@ -164,6 +164,27 @@ const PATHS = {
             <path d="m21 21-4.3-4.3" />
         </>
     ),
+    shapes: (
+        <>
+            <path d="M12 2.5 16.5 10h-9z" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <circle cx="17.5" cy="17.5" r="3.5" />
+        </>
+    ),
+    compass: (
+        <>
+            <circle cx="12" cy="12" r="10" />
+            <path d="m16 8-2.1 5.9L8 16l2.1-5.9z" />
+        </>
+    ),
+    cluster: (
+        <>
+            <circle cx="7" cy="7" r="5" />
+            <circle cx="17" cy="16" r="5" />
+            <path d="M6 6h.01M8.5 8h.01M16 15h.01M18.5 17h.01M15.5 18h.01" />
+        </>
+    ),
+    compress: <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />,
     chevronDown: <path d="m6 9 6 6 6-6" />,
 } satisfies Record<string, React.ReactNode>;
 

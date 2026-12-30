@@ -4,6 +4,8 @@ export interface SurfaceData {
     z: number[][];
     x?: number[];
     y?: number[];
+    /** Bias at which a (w₁, w₂) surface was sliced. */
+    fixed_b?: number;
 }
 
 export interface Step {

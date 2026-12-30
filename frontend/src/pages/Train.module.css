@@ -1,6 +1,6 @@
 .intro {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: var(--space-5) var(--space-10);
 }
 
@@ -15,14 +15,18 @@
 /* ── Elements A/B/C ── */
 .elements {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: var(--space-4);
 }
 
-/* The dataset card holds the table, so it stands beside the other two. */
+/* The dataset card holds the table, so it stands beside the next two and the last one closes the row. */
 @media (min-width: 1280px) {
   .elements > :first-child {
     grid-row: span 2;
+  }
+
+  .elements > :last-child {
+    grid-column: 1 / -1;
   }
 }
 

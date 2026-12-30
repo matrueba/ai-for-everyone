@@ -1,7 +1,7 @@
 /* Two text columns on wide screens: wide cards, readable line length. */
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: var(--space-5) var(--space-10);
   align-items: start;
 }
@@ -72,4 +72,12 @@
   margin: 0;
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
+}
+
+.stepsLead {
+  margin-top: var(--space-8);
+}
+
+.stepsNote {
+  margin-top: var(--space-4);
 }

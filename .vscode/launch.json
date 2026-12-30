@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python Debugger: Main",
+            "name": "Backend",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/backend/main.py",
@@ -28,7 +28,7 @@
     "compounds": [
         {
             "name": "Backend + Frontend",
-            "configurations": ["Python Debugger: Main", "Frontend: Vite"],
+            "configurations": ["Backend", "Frontend: Vite"],
             "stopAll": true
         }
     ]

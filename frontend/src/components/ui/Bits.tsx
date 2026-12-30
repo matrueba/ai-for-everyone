@@ -121,10 +121,12 @@ interface StatProps {
     value: React.ReactNode;
     tone?: Tone | undefined;
     size?: "sm" | "md" | "lg" | undefined;
+    /** Show the label as written instead of in capitals, for math symbols. */
+    keepCase?: boolean | undefined;
 }
 
-export const Stat: React.FC<StatProps> = ({ label, value, tone = "neutral", size = "sm" }) => (
-    <div className={styles.stat} data-tone={tone} data-size={size}>
+export const Stat: React.FC<StatProps> = ({ label, value, tone = "neutral", size = "sm", keepCase = false }) => (
+    <div className={styles.stat} data-tone={tone} data-size={size} data-keep-case={keepCase || undefined}>
         <span className={styles.statLabel}>{label}</span>
         <span className={styles.statValue}>{value}</span>
     </div>

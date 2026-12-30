@@ -3,9 +3,10 @@ export const evaluation = {
     subtitle:
         "Explora la evaluación del modelo mediante métricas interactivas y visualizaciones de pérdida en tiempo real.",
 
-    placeholder: {
-        title: "Sección en Construcción",
-        body: "Estamos preparando la experiencia interactiva de evaluación. Aquí verás cómo se calculan las métricas y la pérdida del modelo sobre datos de prueba.",
-        chip: "Esperando guion",
+    tabs: {
+        split: "División del set de datos",
+        metrics: "Métricas de evaluación",
+        hyperparameters: "Hiperparámetros",
+        regularization: "Regularización",
     },
 };

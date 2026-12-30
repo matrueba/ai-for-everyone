@@ -7,8 +7,9 @@ export const inference = {
     intro: (
         <>
             Una vez finalizado el entrenamiento el modelo está preparado para ejecutar predicciones con nuevos datos. A
-            este proceso se le denomina <strong>inferencia</strong>. En el playground puedes visualizar cómo los modelos
-            entrenados usan sus parámetros para generar predicciones en tiempo real en problemas de{" "}
+            este proceso se le denomina <strong>inferencia</strong>. Para ello, se utiliza el valor de los pesos y bias guardados
+            tras finalizar el entrenamiento y se aplican a la ecuación aprendida. En el playground puedes visualizar cómo los modelos
+            entrenados usan sus pesos para generar predicciones en tiempo real en problemas de{" "}
             <strong>regresión</strong> (predicción de valores continuos) y <strong>clasificación</strong> (predicción de
             categorías).
         </>
@@ -19,9 +20,10 @@ export const inference = {
     },
 
     brain: {
-        heading: "Inteligencia",
+        heading: "Inferencia",
         equation: "Ecuación Aprendida",
-        result: "Resultado (Inferencia)",
+        params: "Pesos y bias del modelo calculados tras el entrenamiento",
+        result: "Resultado (Y)",
     },
 
     plot: {
@@ -48,7 +50,7 @@ export const inference = {
             yLabel: "Objetivo (Y)",
         },
         houses: {
-            tab: "Casas",
+            tab: "Precio viviendas",
             title: "Precio de Viviendas",
             description: "Predicción del precio basada en metros cuadrados y puntuación de ubicación.",
             x1Label: "Superficie (m²)",
@@ -56,7 +58,7 @@ export const inference = {
             yLabel: "Precio (€)",
         },
         admission: {
-            tab: "Admisión",
+            tab: "Probabilidad de Admisión",
             title: "Clasificación de Admisión",
             description:
                 "Predice la probabilidad de admisión universitaria basada en la calificación del examen y horas de actividades.",

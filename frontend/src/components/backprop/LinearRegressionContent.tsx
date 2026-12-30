@@ -218,12 +218,12 @@ const LinearRegressionContent: React.FC = () => {
                         {vizMode === '2d' ? (
                             <>
                                 <RegressionPlot data={data?.data} currentStep={currentStep} />
-                                <CostSurface surface={data?.cost_surface || null} steps={data?.steps || null} currentIteration={currentIteration} />
+                                <CostSurface loss="mse" surface={data?.cost_surface || null} steps={data?.steps || null} currentIteration={currentIteration} />
                             </>
                         ) : (
                             <>
                                 <RegressionPlot3D data={data3d?.data} currentStep={currentStep} />
-                                <Backprop3D surface={data3d?.cost_surface || null} steps={data3d?.steps || null} currentIteration={currentIteration} />
+                                <Backprop3D loss="mse" surface={data3d?.cost_surface || null} steps={data3d?.steps || null} currentIteration={currentIteration} />
                             </>
                         )}
                     </div>

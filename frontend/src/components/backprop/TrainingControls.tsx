@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Button from '../ui/Button';
 import { Card } from '../ui/Card';
 import { useT } from '../../i18n';
@@ -33,6 +33,27 @@ const TrainingControls: React.FC<TrainingControlsProps> = ({
     onIterationChange,
 }) => {
     const t = useT('gradient').controls;
+    // Text being typed in the LR field; null when it just mirrors the applied value.
+    const [lrDraft, setLrDraft] = useState<string | null>(null);
+
+    /** Every change retrains, so only values the backend accepts are applied while typing. */
+    const typeLearningRate = (text: string) => {
+        const value = parseFloat(text);
+        if (value > lrMax) {
+            setLrDraft(String(lrMax));
+            onLearningRateChange(lrMax);
+            return;
+        }
+        setLrDraft(text);
+        if (value >= lrMin) onLearningRateChange(value);
+    };
+
+    const leaveLearningRate = () => {
+        // Too low (or 0): settle on the minimum. Empty: go back to the applied value.
+        if (lrDraft !== null && parseFloat(lrDraft) < lrMin) onLearningRateChange(lrMin);
+        setLrDraft(null);
+    };
+
     const fill = maxIteration > 0 ? (iteration / maxIteration) * 100 : 0;
 
     return (
@@ -57,8 +78,9 @@ const TrainingControls: React.FC<TrainingControlsProps> = ({
                     step={lrStep}
                     min={lrMin}
                     max={lrMax}
-                    value={learningRate}
-                    onChange={(e) => onLearningRateChange(parseFloat(e.target.value))}
+                    value={lrDraft ?? learningRate}
+                    onChange={(e) => typeLearningRate(e.target.value)}
+                    onBlur={leaveLearningRate}
                     className={styles.lrInput}
                 />
             </label>

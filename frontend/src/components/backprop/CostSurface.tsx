@@ -11,19 +11,22 @@ interface CostSurfaceProps {
     surface: SurfaceData | null;
     steps: Step[] | null;
     currentIteration: number;
+    /** Cost function of the model being trained; names the cost-over-time view. */
+    loss: 'mse' | 'logLoss';
 }
 
-const CostSurface: React.FC<CostSurfaceProps> = ({ surface, steps, currentIteration }) => {
+const CostSurface: React.FC<CostSurfaceProps> = ({ surface, steps, currentIteration, loss }) => {
     const t = useT('gradient').plots.cost;
     const svgRef = useRef<SVGSVGElement>(null);
-    const [dimension, setDimension] = useState<'1d' | '2d' | 'mse'>('2d');
+    const [dimension, setDimension] = useState<'1d' | '2d' | 'loss'>('2d');
+    const title = dimension === 'loss' ? t.titles.loss[loss] : t.titles[dimension];
 
     useEffect(() => {
         if (!steps || steps.length === 0) return;
 
         // If we don't have surface and we are in 1D or 2D mode, we can't render those specific plots
-        // But we still want to render MSE if that's selected
-        if (!surface && dimension !== 'mse') return;
+        // But we still want to render the cost over time if that's selected
+        if (!surface && dimension !== 'loss') return;
 
         const margin = { top: 30, right: 30, bottom: 50, left: 60 };
         const width = 500 - margin.left - margin.right;
@@ -121,8 +124,8 @@ const CostSurface: React.FC<CostSurfaceProps> = ({ surface, steps, currentIterat
                 .attr("class", AXIS_LABEL)
                 .text(t.axisBias);
 
-        } else if (dimension === 'mse') {
-            // --- MSE Visualization (Cost vs Iteration) ---
+        } else if (dimension === 'loss') {
+            // --- Cost vs Iteration ---
             const x = d3.scaleLinear()
                 .domain([0, steps.length - 1])
                 .range([0, width]);
@@ -204,7 +207,7 @@ const CostSurface: React.FC<CostSurfaceProps> = ({ surface, steps, currentIterat
                 .attr("x", -height / 2)
                 .attr("text-anchor", "middle")
                 .attr("class", AXIS_LABEL)
-                .text(t.axisCostMse);
+                .text(t.axisCostLoss[loss]);
         } else if (dimension === '1d' && surface && surface.w && surface.b) {
             // --- 1D Visualization (Cost vs W) ---
             const lastStep = steps[steps.length - 1];
@@ -323,22 +326,22 @@ const CostSurface: React.FC<CostSurfaceProps> = ({ surface, steps, currentIterat
                 .text(t.axisCostJ);
         }
 
-    }, [surface, steps, currentIteration, dimension, t]);
+    }, [surface, steps, currentIteration, dimension, loss, t]);
 
     return (
         <PlotPanel
-            title={t.titles[dimension]}
+            title={title}
             subtitle={t.subtitles[dimension]}
             actions={
                 <Tabs
-                    label={t.titles[dimension]}
+                    label={title}
                     size="sm"
                     value={dimension}
                     onChange={setDimension}
                     items={[
                         { id: '1d', label: '1D' },
                         { id: '2d', label: '2D' },
-                        { id: 'mse', label: 'MSE' },
+                        { id: 'loss', label: loss === 'mse' ? 'MSE' : 'Log Loss' },
                     ]}
                 />
             }

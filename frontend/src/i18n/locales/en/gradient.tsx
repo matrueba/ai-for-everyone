@@ -32,15 +32,16 @@ export const gradient: Dict["gradient"] = {
             heading: "The Cost Function",
             p1: (
                 <>
-                    The first step of this process is to define the <strong>cost function</strong>. This mathematical
-                    expression measures the error the model makes when trying to predict the output value from the input
-                    data.
+                    The first step of the training process is to define how the error made by the algorithm will be
+                    measured. This is where the <strong>error function, or cost function</strong>, comes into play. This
+                    mathematical expression calculates the deviation between the output the model predicted and the real
+                    output value of the input data.
                 </>
             ),
             p2: (
                 <>
                     Obviously our goal is for predictions to be as accurate as possible; in other words, the algorithm
-                    will always try to <strong>minimize this error function</strong>. There are different functions to
+                    will try to <strong>minimize this error function</strong> on every iteration. There are different functions to
                     compute that error depending on the type of problem:
                 </>
             ),
@@ -93,10 +94,22 @@ export const gradient: Dict["gradient"] = {
                     fastest. It follows that taking the opposite direction moves us along the steepest descent.
                 </>
             ),
+            steps: {
+                lead: "On every iteration, the algorithm applies the following operations to all the model's parameters, in two steps:",
+                gradient: {
+                    title: "Compute the gradient",
+                    body: "We take the partial derivative of the cost function with respect to each parameter. With the Mean Squared Error (MSE) and a linear model:",
+                },
+                update: {
+                    title: "Update the parameters",
+                    body: "Each parameter is reduced by its derivative multiplied by the learning rate (η), which sets the size of the step:",
+                },
+                note: "In logistic regression, with Cross-Entropy, the gradient equations are the same with 1/n instead of 2/n.",
+            },
             terms: {
                 weights: (
                     <>
-                        <strong>Parameters:</strong> the model weights we are optimizing.
+                        <strong>Parameters:</strong> the weights and the bias of the model we are optimizing.
                     </>
                 ),
                 gradient: (
@@ -134,7 +147,7 @@ export const gradient: Dict["gradient"] = {
         title: "Linear Regression",
         subtitle: "Predict continuous values by fitting a straight line or plane.",
         loading: "Loading linear regression…",
-        mode2d: "Example 1 (2D)",
+        mode2d: "Generic Example (2D)",
         mode3d: "House Price (3D)",
 
         heading: "Linear Regression Fundamentals",
@@ -166,9 +179,9 @@ export const gradient: Dict["gradient"] = {
         },
         p2: (
             <>
-                For the AI to learn, we start from a dataset containing many example homes where we already know both
-                their features and their real price. The <strong>Gradient Descent</strong> algorithm will uncover the
-                patterns in that data.
+                For the AI to learn, we start from a dataset containing many records of homes where we already know both
+                their features and their real price. The goal of the <strong>Gradient Descent</strong> algorithm is
+                to uncover the patterns in that data.
             </>
         ),
         modelHeading: "The Mathematical Model",
@@ -177,18 +190,17 @@ export const gradient: Dict["gradient"] = {
         legend: {
             y: (
                 <>
-                    <strong>y:</strong> the model's prediction (estimated price).
+                    <strong>y:</strong> the model's prediction.
                 </>
             ),
             x: (
                 <>
-                    <strong>X₁ / X₂:</strong> input variables (m² and location score).
+                    <strong>X₁ / X₂:</strong> input variables.
                 </>
             ),
             w: (
                 <>
-                    <strong>W₁ / W₂:</strong> parameters, i.e. the weight of each
-                    feature.
+                    <strong>W₁ / W₂:</strong> model parameters.
                 </>
             ),
             b: (
@@ -220,7 +232,7 @@ export const gradient: Dict["gradient"] = {
         title: "Logistic Regression",
         subtitle: "Classify data points into categories using the sigmoid function.",
         loading: "Loading logistic regression…",
-        mode2d: "Example 1 (2D)",
+        mode2d: "Generic Example (2D)",
         mode3d: "Admission Probability (3D)",
 
         heading: "Logistic Regression Fundamentals",
@@ -322,7 +334,7 @@ export const gradient: Dict["gradient"] = {
         },
         regression3d: {
             title: "House Price Prediction",
-            subtitle: "Regression plane over m² and location (normalized data)",
+            subtitle: "Regression plane over X₁ (m²) and X₂ (location) (normalized data)",
             iteration: "Iteration",
             cost: "Cost",
             xLabel: "Size",
@@ -330,6 +342,7 @@ export const gradient: Dict["gradient"] = {
             zLabel: "Price",
             dataName: "Homes (training data)",
             planeName: "Regression plane",
+            general: "General equation",
             fitted: "Fitted function",
             formulaVars: { price: "price", area: "m²", location: "location" },
         },
@@ -337,30 +350,30 @@ export const gradient: Dict["gradient"] = {
             titles: {
                 "1d": "Cost Function (1D)",
                 "2d": "Error Reduction (2D)",
-                mse: "Error Reduction (MSE)",
+                loss: { mse: "Error Reduction (MSE)", logLoss: "Error Reduction (Log Loss)" },
             },
             subtitles: {
                 "1d": "Loss minimization over w",
                 "2d": "Optimization path over w and b",
-                mse: "Loss minimization over time",
+                loss: "Loss minimization over time",
             },
             axisWeight: "Weight (w)",
             axisBias: "Bias (b)",
             axisIteration: "Iteration",
-            axisCostMse: "Cost (MSE)",
+            axisCostLoss: { mse: "Cost (MSE)", logLoss: "Cost (Log Loss)" },
             axisCostJ: "Cost J(w)",
             searching: "Searching for the global minimum…",
             currentCost: "Current cost:",
         },
         backprop3d: {
             title: "Parameter Space Optimization",
-            subtitle: "Gradient descent · log(1+cost) scale",
+            subtitle: (b: string) => `Gradient descent · cost surface for b\u00a0=\u00a0${b}`,
             pathName: "Optimization path",
             currentName: "Current position",
             axisCost: "Cost",
             statW1: "W₁ (study hours)",
             statW2: "W₂ (exam score)",
-            statCost: "Cost (Log Loss)",
+            statCost: { mse: "Cost (MSE)", logLoss: "Cost (Log Loss)" },
         },
         logistic2d: {
             title: "Model Classification Boundary",
@@ -379,6 +392,7 @@ export const gradient: Dict["gradient"] = {
             xLabel: "Study Hours (x₁)",
             yLabel: "Entrance Exam (x₂)",
             zLabel: "Admission Prob. P(y=1)",
+            general: "General equation",
             footerLabel: "Admission Probability Function",
             formulaVars: { hours: "hours", score: "score" },
         },

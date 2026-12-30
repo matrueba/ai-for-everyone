@@ -21,7 +21,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 /**
  * The optimiser as a ball rolling over the cost landscape: a trail of the steps
- * taken so far, a ring where it started, the ball easing towards the current
+ * taken so far (also projected on the floor), a ring where it started, the ball easing towards the current
  * step, and an arrow pointing to where the next update will move it.
  */
 const DescentPath: React.FC<DescentPathProps> = ({ points, current, color, ballColor, arrowColor }) => {
@@ -67,7 +67,22 @@ const DescentPath: React.FC<DescentPathProps> = ({ points, current, color, ballC
 
     return (
         <group>
-            {trail.length > 1 && <Line points={trail} color={color} lineWidth={3} />}
+            {trail.length > 1 && (
+                <>
+                    <Line points={trail} color={color} lineWidth={4.5} />
+                    <Line points={trail.map(([x, , z]) => [x, 0.006, z] as Vec3)} color={color} lineWidth={2} transparent opacity={0.6} />
+                </>
+            )}
+
+            {/* Plumb line from the ball to the floor: its length is the current cost */}
+            <Line
+                points={[[target[0], target[1], target[2]], [target[0], 0, target[2]]]}
+                color={ballColor}
+                lineWidth={1.5}
+                dashed
+                dashSize={0.035}
+                gapSize={0.025}
+            />
 
             {start && (
                 <mesh position={[start[0], start[1] + 0.01, start[2]]} rotation={[-Math.PI / 2, 0, 0]}>

@@ -11,6 +11,9 @@ export const common = {
         inference: "Inferencia",
         "neural-network": "Redes Neuronales",
         evaluation: "Evaluación",
+        "unsupervised-intro": "Introducción",
+        clustering: "Clustering",
+        "dimensionality-reduction": "Reducción dimensional",
         visualizer: "Modelos avanzados y LLM",
     } satisfies MenuLabels,
 
@@ -19,12 +22,19 @@ export const common = {
         groups: {
             history: "Historia de la IA",
             supervised: "Fundamentos y aprendizaje supervisado",
+            unsupervised: "Aprendizaje no supervisado",
             networks: "Redes Neuronales",
             advanced: "Modelos avanzados y LLM",
         },
         openMenu: "Abrir menú",
         closeMenu: "Cerrar menú",
+        closeSubmenu: "Cerrar submenú",
         next: "Siguiente paso",
+    },
+
+    comingSoon: {
+        body: "Sección en Construcción",
+        chip: "Contenido por definir",
     },
 
     sidebar: {

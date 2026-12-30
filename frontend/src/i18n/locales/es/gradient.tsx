@@ -32,15 +32,14 @@ export const gradient = {
             heading: "La Función de Coste",
             p1: (
                 <>
-                    El primer paso de este proceso es definir la <strong>función de coste</strong>. Esta expresión
-                    matemática calcula el error que comete el modelo al intentar predecir el valor de salida a partir de
-                    los datos de entrada.
+                    El primer paso del proceso de entrenamiento es definir cómo se va a medir el error cometido por el algoritmo. Es aquí donde entra en juego la <strong>función del error o función de coste</strong>. Esta expresión
+                    matemática calcula la desviación entre la salida que ha predicho el modelo y el valor de salida real de los datos de entrada.
                 </>
             ),
             p2: (
                 <>
                     Evidentemente, nuestro objetivo es que las predicciones sean lo más exactas posibles; es decir, el
-                    algoritmo buscará siempre <strong>minimizar esta función de error</strong>. Existen diferentes
+                    algoritmo buscará <strong>minimizar esta función de error</strong> en cada iteración. Existen diferentes
                     funciones para calcular este error dependiendo del tipo de problema:
                 </>
             ),
@@ -96,10 +95,22 @@ export const gradient = {
                     dirección de máximo descenso.
                 </>
             ),
+            steps: {
+                lead: "En cada iteración, el algoritmo aplica las siguientes operaciones a todos los parámetros del modelo, en dos pasos:",
+                gradient: {
+                    title: "Calcular el gradiente",
+                    body: "Se obtiene la derivada parcial de la función de coste respecto a cada parámetro. Con el Error Cuadrático Medio (MSE) y un modelo lineal:",
+                },
+                update: {
+                    title: "Actualizar los parámetros",
+                    body: "A cada parámetro se le resta su derivada multiplicada por el learning rate (η), que determina el tamaño del paso:",
+                },
+                note: "En la regresión logística, con la Entropía Cruzada, las ecuaciones del gradiente son las mismas cambiando 2/n por 1/n.",
+            },
             terms: {
                 weights: (
                     <>
-                        <strong>Parámetros:</strong> Los pesos del modelo que estamos optimizando.
+                        <strong>Parámetros:</strong> Los pesos y el bias del modelo que estamos optimizando.
                     </>
                 ),
                 gradient: (
@@ -138,7 +149,7 @@ export const gradient = {
         title: "Regresión Lineal",
         subtitle: "Predice valores continuos ajustando una recta o un plano.",
         loading: "Cargando regresión lineal…",
-        mode2d: "Ejemplo 1 (2D)",
+        mode2d: "Ejemplo Genérico (2D)",
         mode3d: "Precio Vivienda (3D)",
 
         heading: "Fundamentos de la Regresión Lineal",
@@ -172,9 +183,9 @@ export const gradient = {
         },
         p2: (
             <>
-                Para que la IA aprenda, partimos de un conjunto de datos que contiene múltiples ejemplos de viviendas
-                donde ya conocemos tanto sus características como su precio real. El algoritmo de{" "}
-                <strong>Descenso del Gradiente</strong> descubrirá los patrones entre estos datos.
+                Para que la IA aprenda, partimos de un conjunto de datos que contiene múltiples registros de viviendas
+                donde ya conocemos tanto sus características como su precio real. El objetivo del algoritmo de{" "}
+                <strong>Descenso del Gradiente</strong> es descubrir los patrones entre estos datos.
             </>
         ),
         modelHeading: "El Modelo Matemático",
@@ -182,7 +193,7 @@ export const gradient = {
         legend: {
             y: (
                 <>
-                    <strong>y:</strong> Predicción del modelo (precio estimado).
+                    <strong>y:</strong> Predicción del modelo.
                 </>
             ),
             x: (
@@ -192,13 +203,12 @@ export const gradient = {
             ),
             w: (
                 <>
-                    <strong>W₁ / W₂:</strong> Parámetros o importancia de cada
-                    característica.
+                    <strong>W₁ / W₂:</strong> Parámetros del modelo.
                 </>
             ),
             b: (
                 <>
-                    <strong>b:</strong> Parámetro de ajuste base o sesgo (Bias).
+                    <strong>b:</strong> Parámetro de ajuste base o bias.
                 </>
             ),
         },
@@ -225,7 +235,7 @@ export const gradient = {
         title: "Regresión Logística",
         subtitle: "Clasifica los datos en categorías usando la función sigmoide.",
         loading: "Cargando regresión logística…",
-        mode2d: "Ejemplo 1 (2D)",
+        mode2d: "Ejemplo Genérico (2D)",
         mode3d: "Probabilidad Admisión (3D)",
 
         heading: "Fundamentos de la Regresión Logística",
@@ -289,7 +299,7 @@ export const gradient = {
             ),
             w: (
                 <>
-                    <strong>W₁ / W₂ / b:</strong> Pesos y sesgo que determinan la
+                    <strong>W₁ / W₂ / b:</strong> Pesos y bias que determinan la
                     frontera de decisión.
                 </>
             ),
@@ -329,7 +339,7 @@ export const gradient = {
         },
         regression3d: {
             title: "Predicción de Precio de Vivienda",
-            subtitle: "Plano de regresión sobre m² y ubicación (Datos Normalizados)",
+            subtitle: "Plano de regresión sobre X₁ (m²) y X₂ (ubicación) (Datos Normalizados)",
             iteration: "Iteración",
             cost: "Coste",
             xLabel: "Tamaño",
@@ -337,6 +347,7 @@ export const gradient = {
             zLabel: "Precio",
             dataName: "Viviendas (datos de entrenamiento)",
             planeName: "Plano de regresión",
+            general: "Ecuación general",
             fitted: "Función ajustada",
             formulaVars: { price: "precio", area: "m²", location: "ubicación" },
         },
@@ -344,30 +355,30 @@ export const gradient = {
             titles: {
                 "1d": "Función de Coste (1D)",
                 "2d": "Reducción del Error (2D)",
-                mse: "Reducción del Error (MSE)",
+                loss: { mse: "Reducción del Error (MSE)", logLoss: "Reducción del Error (Log Loss)" },
             },
             subtitles: {
                 "1d": "Minimización de pérdida sobre w",
                 "2d": "Camino de optimización sobre w y b",
-                mse: "Minimización de pérdida en el tiempo",
+                loss: "Minimización de pérdida en el tiempo",
             },
             axisWeight: "Peso (w)",
-            axisBias: "Sesgo (b)",
+            axisBias: "Bias (b)",
             axisIteration: "Iteración",
-            axisCostMse: "Coste (MSE)",
+            axisCostLoss: { mse: "Coste (MSE)", logLoss: "Coste (Log Loss)" },
             axisCostJ: "Coste J(w)",
             searching: "Buscando el mínimo global…",
             currentCost: "Coste actual:",
         },
         backprop3d: {
             title: "Optimización del Espacio de Parámetros",
-            subtitle: "Descenso del gradiente · escala log(1+coste)",
+            subtitle: (b: string) => `Descenso del gradiente · superficie de coste para b\u00a0=\u00a0${b}`,
             pathName: "Camino de optimización",
             currentName: "Posición actual",
             axisCost: "Coste",
             statW1: "W₁",
             statW2: "W₂",
-            statCost: "Coste (Log Loss)",
+            statCost: { mse: "Coste (MSE)", logLoss: "Coste (Log Loss)" },
         },
         logistic2d: {
             title: "Frontera de Clasificación del Modelo",
@@ -386,6 +397,7 @@ export const gradient = {
             xLabel: "Horas Estudio (x₁)",
             yLabel: "Examen Ingreso (x₂)",
             zLabel: "Prob. Admisión P(y=1)",
+            general: "Ecuación general",
             footerLabel: "Función Probabilidad Admisión",
             formulaVars: { hours: "horas", score: "nota" },
         },
