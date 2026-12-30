@@ -186,6 +186,10 @@
   color: var(--text-tertiary);
 }
 
+.stat[data-keep-case] .statLabel {
+  text-transform: none;
+}
+
 .statValue {
   font-family: var(--font-mono);
   font-weight: 700;

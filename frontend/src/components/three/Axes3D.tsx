@@ -74,13 +74,13 @@ const Axes3D: React.FC<Axes3DProps> = ({ scales, x, y, z }) => {
 
     return (
         <group>
-            {/* Floor */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 0]}>
+            {/* Floor and grid go first, so they never paint over a surface that touches them */}
+            <mesh renderOrder={-2} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 0]}>
                 <planeGeometry args={[2 * HALF, 2 * HALF]} />
-                <meshBasicMaterial color={palette.sceneFloor} transparent opacity={0.55} />
+                <meshBasicMaterial color={palette.sceneFloor} transparent opacity={0.55} depthWrite={false} />
             </mesh>
             {gridLines.map((points, k) => (
-                <Line key={k} points={points} color={palette.gridLine} lineWidth={1} transparent opacity={0.9} />
+                <Line key={k} renderOrder={-1} points={points} color={palette.gridLine} lineWidth={1} transparent opacity={0.9} depthWrite={false} />
             ))}
 
             {/* Vertical value axis */}

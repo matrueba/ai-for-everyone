@@ -19,10 +19,14 @@
   gap: var(--space-4);
 }
 
-/* The dataset card holds the table, so it stands beside the other two. */
+/* The dataset card holds the table, so it stands beside the next two and the last one closes the row. */
 @media (min-width: 1280px) {
   .elements > :first-child {
     grid-row: span 2;
+  }
+
+  .elements > :last-child {
+    grid-column: 1 / -1;
   }
 }
 

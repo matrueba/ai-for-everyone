@@ -378,10 +378,11 @@ const Inference: React.FC = () => {
                             <Formula size="md">
                                 {currentConfig.isClassification ? 'Y = σ(W₁·X₁ + W₂·X₂ + b)' : 'Y = W₁·X₁ + W₂·X₂ + b'}
                             </Formula>
+                            <p className={styles.modelLabel}>{t.brain.params}</p>
                             <div className={styles.params}>
                                 <Stat label="W₁" value={model?.w1.toFixed(3)} />
                                 <Stat label="W₂" value={model?.w2.toFixed(3)} />
-                                <Stat label="b" value={model?.b.toFixed(1)} />
+                                <Stat label="b" keepCase value={model?.b.toFixed(1)} />
                             </div>
                             <Stat
                                 size="lg"

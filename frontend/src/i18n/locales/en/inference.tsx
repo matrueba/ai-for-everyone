@@ -7,8 +7,9 @@ export const inference: Dict["inference"] = {
     intro: (
         <>
             Once training is finished the model is ready to run predictions on new data. That process is called{" "}
-            <strong>inference</strong>. In the playground you can see how trained models use their parameters to
-            generate real-time predictions for <strong>regression</strong> problems (predicting continuous values) and{" "}
+            <strong>inference</strong>. To do so, the values of the weights and bias saved at the end of training are
+            taken and applied to the learned equation. In the playground you can see how trained models use their weights
+            to generate real-time predictions for <strong>regression</strong> problems (predicting continuous values) and{" "}
             <strong>classification</strong> problems (predicting categories).
         </>
     ),
@@ -18,9 +19,10 @@ export const inference: Dict["inference"] = {
     },
 
     brain: {
-        heading: "Intelligence",
+        heading: "Inference",
         equation: "Learned Equation",
-        result: "Result (Inference)",
+        params: "Model weights and bias computed during training",
+        result: "Result (Y)",
     },
 
     plot: {
@@ -47,7 +49,7 @@ export const inference: Dict["inference"] = {
             yLabel: "Target (Y)",
         },
         houses: {
-            tab: "Houses",
+            tab: "House prices",
             title: "House Prices",
             description: "Price prediction based on square meters and a location score.",
             x1Label: "Area (m²)",
@@ -55,7 +57,7 @@ export const inference: Dict["inference"] = {
             yLabel: "Price (€)",
         },
         admission: {
-            tab: "Admission",
+            tab: "Admission probability",
             title: "Admission Classification",
             description:
                 "Predicts the probability of university admission based on the exam score and hours of activities.",

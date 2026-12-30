@@ -3,7 +3,7 @@ import type { Dict } from "../../dict";
 export const home: Dict["home"] = {
     title: "AI for Everyone",
     subtitle:
-        "A fun, interactive journey through the inner workings of modern AI: Play, experiment, learn and understand the technology that is changing our world",
+        "A fun, interactive journey through the inner workings of modern AI: Play, experiment, learn and understand the technology that is changing our world.",
 
     actions: {
         start: "Start the journey",

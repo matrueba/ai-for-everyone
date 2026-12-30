@@ -3,7 +3,7 @@ import type { PageId } from "../../content-types";
 export const home = {
     title: "AI for Everyone",
     subtitle:
-        "Un recorrido ameno e interactivo por el funcionamiento interno de la IA moderna: Juega, experimenta, aprende y entiende la tecnología que está cambiando nuestro mundo",
+        "Un recorrido ameno e interactivo por el funcionamiento interno de la IA moderna: Juega, experimenta, aprende y entiende la tecnología que está cambiando nuestro mundo.    ",
 
     actions: {
         start: "Empezar el recorrido",

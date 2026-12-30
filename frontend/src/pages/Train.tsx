@@ -82,6 +82,14 @@ const Train: React.FC = () => {
                             </h3>
                             <p className="prose prose-sm">{elements.algorithm.body}</p>
                         </Card>
+
+                        <Card variant="sunken" padding="md">
+                            <h3 className={styles.elementTitle}>
+                                <StepBadge size="sm">D</StepBadge>
+                                {elements.parameters.title}
+                            </h3>
+                            <p className="prose prose-sm">{elements.parameters.body}</p>
+                        </Card>
                     </div>
                 </Card>
 
@@ -112,7 +120,7 @@ const Train: React.FC = () => {
                                             )}
                                         </div>
 
-                                        <Figure src={STEP_IMAGES[n]} alt={step.imageAlt} caption={step.caption} />
+                                        <Figure src={STEP_IMAGES[n]} alt={step.imageAlt} />
                                     </div>
                                 </li>
                             );

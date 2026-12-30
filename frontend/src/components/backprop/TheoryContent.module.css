@@ -73,3 +73,11 @@
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
 }
+
+.stepsLead {
+  margin-top: var(--space-8);
+}
+
+.stepsNote {
+  margin-top: var(--space-4);
+}

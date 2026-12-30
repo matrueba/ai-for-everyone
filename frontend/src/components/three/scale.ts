@@ -33,11 +33,11 @@ export interface WorldScales {
     z: Scale;
 }
 
-export function worldScales(x: Domain, y: Domain, z: Domain): WorldScales {
+export function worldScales(x: Domain, y: Domain, z: Domain, yTowardsCamera = false): WorldScales {
     return {
         x: linearScale(x, [-HALF, HALF]),
-        // Flip depth so +y points away from the default camera, like a standard 3D plot.
-        y: linearScale(y, [HALF, -HALF]),
+        // By default +y points away from the default camera, like a standard 3D plot.
+        y: linearScale(y, yTowardsCamera ? [-HALF, HALF] : [HALF, -HALF]),
         z: linearScale(z, [0, HEIGHT]),
     };
 }

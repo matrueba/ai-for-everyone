@@ -26,7 +26,7 @@ export const train = {
 
     elements: {
         heading: "Elementos Fundamentales",
-        lead: "En el proceso de entrenamiento intervienen tres elementos fundamentales:",
+        lead: "En el proceso de entrenamiento intervienen cuatro elementos fundamentales:",
 
         dataset: {
             title: "Set de entrenamiento",
@@ -79,6 +79,19 @@ export const train = {
                 </>
             ),
         },
+
+        parameters: {
+            title: "Parámetros (pesos)",
+            body: (
+                <>
+                    Son los valores numéricos internos del modelo, y es en ellos donde se guarda lo que aprende. Cada{" "}
+                    <strong>peso</strong> indica cuánto influye una característica en el resultado. Junto a los pesos hay otro
+                    parámetro, el <strong>bias (sesgo)</strong>: un valor que se suma al resultado y sirve como punto de
+                    partida de la predicción, sin depender de ninguna característica. Entrenar un modelo consiste precisamente en ir ajustándolos hasta que
+                    sus predicciones se acerquen lo máximo posible a la salida esperada.
+                </>
+            ),
+        },
     },
 
     cycle: {
@@ -99,7 +112,6 @@ export const train = {
                     </>
                 ),
                 imageAlt: "Infografía del troceado del dataset en lotes",
-                caption: "Infografía: proceso de división y troceado del dataset",
             },
             2: {
                 title: "Predicción inicial",
@@ -111,7 +123,6 @@ export const train = {
                     </>
                 ),
                 imageAlt: "Infografía de la pasada hacia delante y la predicción inicial",
-                caption: "Infografía: pasada hacia delante y predicción inicial de la salida",
             },
             3: {
                 title: "Cálculo del error",
@@ -123,7 +134,6 @@ export const train = {
                     </>
                 ),
                 imageAlt: "Infografía del cálculo de la pérdida",
-                caption: "Infografía: comparación mediante la función de pérdida y puntuación del error",
             },
             4: {
                 title: "Ajuste de parámetros",
@@ -131,11 +141,10 @@ export const train = {
                     <>
                         A partir del error medido, el modelo ajusta sus parámetros internos para que en la siguiente iteración el error sea menor. En las primeras vueltas,
                         el error será alto, pero a medida que el proceso se repite, los parámetros se van afinando para
-                        que la predicción se acerque cada vez más a la salida real.
+                        que la predicción se acerque cada vez más a la salida real. 
                     </>
                 ),
                 imageAlt: "Infografía de la optimización y actualización de parámetros",
-                caption: "Infografía: optimización y actualización de parámetros con el descenso del gradiente",
             },
         },
 
@@ -155,7 +164,8 @@ export const train = {
                 Este proceso se repite iterativamente un número determinado de épocas hasta que el modelo{" "}
                 <strong>«deja de aprender»</strong>; es decir, cuando el error cometido entre la predicción y la
                 realidad ya no se reduce, o su reducción es insignificante. En ese momento, se establece que el modelo
-                ha finalizado su entrenamiento.
+                ha finalizado su entrenamiento. Una vez finalizado el entrenamiento, el valor de los pesos se guarda 
+                para ser utilizado durante el proceso de predicción real (inferencia) que estudiaremos posteriormente.
             </>
         ),
     },

@@ -186,7 +186,7 @@ const LogisticRegressionContent: React.FC = () => {
                         learningRate={learningRate}
                         onLearningRateChange={setLearningRate}
                         lrMin={0.01}
-                        lrMax={5}
+                        lrMax={1}
                         lrStep={0.01}
                         iteration={currentIteration}
                         maxIteration={(activeData?.steps?.length ?? 1) - 1}
@@ -197,12 +197,12 @@ const LogisticRegressionContent: React.FC = () => {
                         {vizMode === '2d' ? (
                             <>
                                 <LogisticRegressionPlot data={data?.data} currentStep={currentStep} />
-                                <CostSurface surface={data?.cost_surface ?? null} steps={data?.steps ?? null} currentIteration={currentIteration} />
+                                <CostSurface loss="logLoss" surface={data?.cost_surface ?? null} steps={data?.steps ?? null} currentIteration={currentIteration} />
                             </>
                         ) : (
                             <>
                                 <LogisticRegressionPlot3D data={data3d?.data} currentStep={currentStep} />
-                                <Backprop3D surface={data3d?.cost_surface ?? null} steps={data3d?.steps ?? null} currentIteration={currentIteration} />
+                                <Backprop3D loss="logLoss" surface={data3d?.cost_surface ?? null} steps={data3d?.steps ?? null} currentIteration={currentIteration} />
                             </>
                         )}
                     </div>

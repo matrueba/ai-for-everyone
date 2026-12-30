@@ -218,6 +218,36 @@ def run_gradient_descent_matrix(X, y, iterations=100, learning_rate=0.01):
         "steps": steps
     }
 
+def get_descent_window(steps, center, points=50, margin=1.3):
+    """
+    Region of the (w1, w2) plane that frames a two-feature descent, so the path
+    fills the cost surface instead of being a dot in the middle of it: centred on
+    `center` (the bottom of the valley) and reaching a bit beyond the start.
+    """
+    center = np.asarray(center, dtype=float)
+    offsets = np.abs(np.array([s["weights"] for s in steps]) - center).max(axis=1)
+    start = max(offsets[0], 0.05)
+    # Leave room for overshoots, but don't chase a path that runs away.
+    reach = margin * max(start, offsets[offsets <= 2 * start].max(initial=0.0))
+    return (
+        np.linspace(center[0] - reach, center[0] + reach, points),
+        np.linspace(center[1] - reach, center[1] + reach, points),
+    )
+
+def get_linear_slice(X, y, steps):
+    """
+    The cost surface over (w1, w2) is a slice of J(w1, w2, b) at a fixed bias.
+    Returns that bias (the final one) and the weights at the minimum of the slice.
+    """
+    X = np.array(X, dtype=float)
+    y = np.array(y, dtype=float).ravel()
+
+    fixed_b = steps[-1]["bias"]
+    # A diverging run ends with a meaningless bias: slice through the true optimum instead.
+    if not np.isfinite(steps[-1]["cost"]) or steps[-1]["cost"] > steps[0]["cost"]:
+        fixed_b = float(np.linalg.lstsq(np.c_[X, np.ones(len(X))], y, rcond=None)[0][-1])
+    return fixed_b, np.linalg.lstsq(X, y - fixed_b, rcond=None)[0]
+
 def get_matrix_cost_surface(X, y, w1_range, w2_range, fixed_b=0.0, mode='wb'):
     """
     Calculates cost surface.

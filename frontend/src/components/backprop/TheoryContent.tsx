@@ -83,6 +83,21 @@ const TheoryContent: React.FC = () => {
                             </div>
                         </dl>
                     </div>
+
+                    <p className={`prose ${styles.stepsLead}`}>{t.math.steps.lead}</p>
+                    <div className={styles.costGrid}>
+                        <Card variant="sunken" padding="md" className={styles.costCard}>
+                            <h3 className={styles.costTitle}>1. {t.math.steps.gradient.title}</h3>
+                            <p className="prose prose-sm">{t.math.steps.gradient.body}</p>
+                            <Formula size="sm">{"∂J/∂w = (2/n) Σ (ŷ-y)·x\n∂J/∂b = (2/n) Σ (ŷ-y)"}</Formula>
+                        </Card>
+                        <Card variant="sunken" padding="md" className={styles.costCard}>
+                            <h3 className={styles.costTitle}>2. {t.math.steps.update.title}</h3>
+                            <p className="prose prose-sm">{t.math.steps.update.body}</p>
+                            <Formula size="sm">{"w = w - η · ∂J/∂w\nb = b - η · ∂J/∂b"}</Formula>
+                        </Card>
+                    </div>
+                    <p className={`prose prose-sm ${styles.stepsNote}`}>{t.math.steps.note}</p>
                 </Card>
 
                 <NextStep from="gradient-descent">{t.cta}</NextStep>

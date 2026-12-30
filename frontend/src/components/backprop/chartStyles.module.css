@@ -15,3 +15,7 @@
   text-align: center;
   color: var(--accent-indigo);
 }
+
+.equationPart {
+  display: inline-block;
+}

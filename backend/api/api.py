@@ -108,7 +108,7 @@ class APIHandler:
         return generate_adam_3d(iterations=iterations, learning_rate=learning_rate)
 
     def run_gradient_descent_matrix_handler(self, req: GradientDescentRequest):
-        from backend.api.backprop import get_matrix_cost_surface
+        from backend.api.backprop import get_descent_window, get_linear_slice, get_matrix_cost_surface
         
         result = run_gradient_descent_matrix(
             X=req.X, 
@@ -125,15 +125,15 @@ class APIHandler:
             result["cost_surface"] = get_matrix_cost_surface(req.X, req.y, w_range, b_range, mode='wb')
         elif X_arr.ndim == 2 and X_arr.shape[1] == 2:
             # 2D case (2 features)
-            w1_range = np.linspace(-6, 8, 50)
-            w2_range = np.linspace(-6, 10, 50)
-            final_b = result.get("final_bias", 0.0)
-            result["cost_surface"] = get_matrix_cost_surface(req.X, req.y, w1_range, w2_range, fixed_b=final_b, mode='ww')
+            fixed_b, minimum = get_linear_slice(req.X, req.y, result["steps"])
+            w1_range, w2_range = get_descent_window(result["steps"], minimum)
+            result["cost_surface"] = get_matrix_cost_surface(req.X, req.y, w1_range, w2_range, fixed_b=fixed_b, mode='ww')
+            result["cost_surface"]["fixed_b"] = fixed_b
             
         return result
 
     def run_logistic_regression_matrix_handler(self, req: GradientDescentRequest):
-        from backend.api.backprop import run_logistic_regression_matrix, get_logistic_cost_surface
+        from backend.api.backprop import get_descent_window, run_logistic_regression_matrix, get_logistic_cost_surface
         
         result = run_logistic_regression_matrix(
             X=req.X, 
@@ -148,10 +148,11 @@ class APIHandler:
             b_range = np.linspace(-10, 10, 50)
             result["cost_surface"] = get_logistic_cost_surface(req.X, req.y, w_range, b_range, mode='wb')
         elif X_arr.ndim == 2 and X_arr.shape[1] == 2:
-            w1_range = np.linspace(-10, 10, 50)
-            w2_range = np.linspace(-10, 10, 50)
-            final_b = result.get("final_bias", 0.0)
-            result["cost_surface"] = get_logistic_cost_surface(req.X, req.y, w1_range, w2_range, fixed_b=final_b, mode='ww')
+            # No closed-form minimum here: frame the view on where the run ended.
+            final_step = result["steps"][-1]
+            w1_range, w2_range = get_descent_window(result["steps"], final_step["weights"])
+            result["cost_surface"] = get_logistic_cost_surface(req.X, req.y, w1_range, w2_range, fixed_b=final_step["bias"], mode='ww')
+            result["cost_surface"]["fixed_b"] = final_step["bias"]
             
         return result
 

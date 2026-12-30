@@ -70,6 +70,8 @@ const RegressionPlot3D: React.FC<RegressionPlot3DProps> = ({ data, currentStep }
             }
             footer={
                 <code className={EQUATION}>
+                    {t.general}: y = W₁X₁ + W₂X₂ + b
+                    <br />
                     {t.fitted} {t.formulaVars.price} = {w1?.toFixed(2)}·{t.formulaVars.area} {w2 >= 0 ? '+' : ''} {w2?.toFixed(2)}·{t.formulaVars.location} {b >= 0 ? '+' : ''} {b?.toFixed(2)}
                 </code>
             }
@@ -80,7 +82,7 @@ const RegressionPlot3D: React.FC<RegressionPlot3DProps> = ({ data, currentStep }
                     <KeyLegend
                         items={[
                             { label: t.dataName, color: palette.indigo },
-                            { label: t.planeName, color: palette.orange, shape: 'line' },
+                            { label: t.planeName, color: palette.green, shape: 'line' },
                             { label: common.chart3d.residuals, color: palette.red, shape: 'line' },
                         ]}
                     />
@@ -94,10 +96,10 @@ const RegressionPlot3D: React.FC<RegressionPlot3DProps> = ({ data, currentStep }
                     ys={plane.ys}
                     z={plane.z}
                     scales={scales}
-                    color={palette.orange}
+                    color={palette.green}
                     opacity={0.32}
                     wireEvery={2}
-                    wireColor={palette.orange}
+                    wireColor={palette.green}
                     clip
                 />
             </Scene3D>

@@ -13,6 +13,7 @@ The user supplies all content and scripts in Spanish. Whenever you add or change
   - Typos, spelling and grammar: correct them directly, changing only what is wrong, and list the corrections in your reply.
   - Conceptual or factual errors (dates, names, formulas, technical explanations): never change them on your own; leave the text as is, explain the problem and ask the user. If it is unclear which kind it is, ask.
 - Spanish goes in `frontend/src/i18n/locales/es/` (source of truth: `Dict` in `i18n/dict.ts` is derived from it) and English in the matching file of `locales/en/`, under the same keys. A missing or renamed key is a type error, but `npm run build` does not type-check; run `npx tsc --noEmit --ignoreDeprecations 6.0` from `frontend/`.
+- In Spanish, call the `b` parameter "bias", not "sesgo" (the Training page introduces it once as "bias (sesgo)").
 - Never hardcode visible text in components (including `alt`, `aria-label`, chart labels and captions); read it with `useT`.
 - Translate naturally rather than word for word, keeping standard ML terminology. Don't ask the user for the English text.
 

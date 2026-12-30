@@ -9,7 +9,7 @@ import { KeyLegend, RampLegend } from '../three/Legend';
 import { extent, probabilityRamp, worldScales } from '../three/scale';
 import { useChartTheme } from '../charts/chartTheme';
 import { useT } from '../../i18n';
-import { EQUATION } from './chartStyles';
+import { EQUATION, EQUATION_PART } from './chartStyles';
 
 import type { PlotData, Step } from './types';
 
@@ -72,7 +72,9 @@ const LogisticRegressionPlot3D: React.FC<LogisticRegressionPlot3DProps> = ({ dat
             }
             footer={
                 <code className={EQUATION}>
-                    {t.footerLabel}: P(y=1) = σ({w1?.toFixed(2)}·{t.formulaVars.hours} {w2 >= 0 ? '+' : ''} {w2?.toFixed(2)}·{t.formulaVars.score} {b >= 0 ? '+' : ''} {b?.toFixed(2)})
+                    {t.general}: <span className={EQUATION_PART}>P(y=1) = σ(W₁X₁ + W₂X₂ + b)</span>
+                    <br />
+                    {t.footerLabel}: <span className={EQUATION_PART}>P(y=1) = σ({w1?.toFixed(2)}·{t.formulaVars.hours} {w2 >= 0 ? '+' : ''} {w2?.toFixed(2)}·{t.formulaVars.score} {b >= 0 ? '+' : ''} {b?.toFixed(2)})</span>
                 </code>
             }
         >

@@ -56,7 +56,7 @@ export const neuralnet = {
     steps: {
         1: "1 · Los valores de entrada (x₁, x₂) llegan a las neuronas de la primera capa.",
         2: "2 · Cada conexión multiplica el valor por su peso w. Las líneas brillantes transportan más señal.",
-        3: "3 · Cada neurona oculta suma sus entradas ponderadas más su sesgo, y aplica ReLU: si la suma es negativa, la neurona no se activa.",
+        3: "3 · Cada neurona oculta suma sus entradas ponderadas más su bias, y aplica ReLU: si la suma es negativa, la neurona no se activa.",
         4: "4 · Las activaciones de las neuronas encendidas viajan hacia la capa de salida.",
         5: "5 · La función sigmoide convierte la suma final en una probabilidad entre 0 y 1.",
     } satisfies NNStepCaptions,
@@ -70,7 +70,7 @@ export const neuralnet = {
         hiddenTitle: (index: number) => `Neurona oculta #${index}`,
         hiddenBody: (
             <>
-                Primero calcula la <strong>suma ponderada</strong> de sus entradas más el sesgo, y después aplica la
+                Primero calcula la <strong>suma ponderada</strong> de sus entradas más el bias, y después aplica la
                 función de activación <strong>ReLU</strong>: <span className="mono">max(0, z)</span>.
             </>
         ),
@@ -91,7 +91,7 @@ export const neuralnet = {
             body: (
                 <>
                     Cada neurona multiplica cada entrada por un <strong>peso</strong> (aprendido durante el
-                    entrenamiento) y suma un <strong>sesgo</strong>. Los pesos positivos (líneas índigo) excitan a la
+                    entrenamiento) y suma un <strong>bias</strong>. Los pesos positivos (líneas índigo) excitan a la
                     neurona; los negativos (líneas naranjas) la inhiben.
                 </>
             ),

@@ -25,7 +25,7 @@ export const train: Dict["train"] = {
 
     elements: {
         heading: "Fundamental Elements",
-        lead: "Three fundamental elements take part in the training process:",
+        lead: "Four fundamental elements take part in the training process:",
 
         dataset: {
             title: "Training set",
@@ -75,6 +75,19 @@ export const train: Dict["train"] = {
                 </>
             ),
         },
+
+        parameters: {
+            title: "Parameters (weights)",
+            body: (
+                <>
+                    These are the model's internal numeric values, and they are where everything it learns is stored.
+                    Each <strong>weight</strong> tells how much a feature influences the result. Alongside the weights there is
+                    another parameter, the <strong>bias</strong>: a value added to the result that acts as the starting
+                    point of the prediction, without depending on any feature. Training a model is precisely the process
+                    of adjusting them until its predictions get as close as possible to the expected output.
+                </>
+            ),
+        },
     },
 
     cycle: {
@@ -95,7 +108,6 @@ export const train: Dict["train"] = {
                     </>
                 ),
                 imageAlt: "Dataset batching infographic",
-                caption: "Infographic: Dataset Batching & Splitting Process",
             },
             2: {
                 title: "Initial prediction",
@@ -107,7 +119,6 @@ export const train: Dict["train"] = {
                     </>
                 ),
                 imageAlt: "Forward pass / initial prediction infographic",
-                caption: "Infographic: Forward Pass & Initial Output Prediction",
             },
             3: {
                 title: "Error computation",
@@ -118,7 +129,6 @@ export const train: Dict["train"] = {
                     </>
                 ),
                 imageAlt: "Loss calculation infographic",
-                caption: "Infographic: Loss Function Comparison & Error Scoring",
             },
             4: {
                 title: "Parameter update",
@@ -131,7 +141,6 @@ export const train: Dict["train"] = {
                     </>
                 ),
                 imageAlt: "Optimization and parameter update infographic",
-                caption: "Infographic: Optimization & Parameter Updates via Gradient Descent",
             },
         },
 
@@ -151,6 +160,8 @@ export const train: Dict["train"] = {
                 This process repeats iteratively over a set number of epochs until the model{" "}
                 <strong>“stops learning”</strong> — that is, when the error between the prediction and reality no longer
                 shrinks, or shrinks by a negligible amount. At that point we consider the model's training finished.
+                Once training is over, the value of the weights is saved to be used in the actual prediction process
+                (inference), which we will study later.
             </>
         ),
     },
