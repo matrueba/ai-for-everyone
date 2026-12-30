@@ -24,6 +24,7 @@ export const common: Dict["common"] = {
         },
         openMenu: "Open menu",
         closeMenu: "Close menu",
+        closeSubmenu: "Close submenu",
         next: "Next step",
     },
 

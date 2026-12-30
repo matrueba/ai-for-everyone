@@ -72,8 +72,7 @@ export const train = {
             title: "Algoritmo",
             body: (
                 <>
-                    Como veremos en la sección de{" "}
-                    <PageLink to="gradient-descent">Descenso del Gradiente</PageLink>, en IA existen multitud de
+                    Como veremos en el futuro, en IA existen multitud de
                     algoritmos dependiendo del problema a resolver, siendo las redes neuronales las grandes
                     protagonistas actuales. El algoritmo es la estructura matemática subyacente donde sucede la magia:
                     proporciona al modelo las herramientas y las reglas básicas para poder aprender de los datos.
@@ -91,11 +90,9 @@ export const train = {
                 title: "Entrada de datos en lotes (Batches)",
                 body: (
                     <>
-                        Se introducen los datos en el algoritmo. Generalmente, por razones de coste computacional, el
-                        set de entrenamiento se divide en pequeños lotes. Internamente, el algoritmo ejecuta
-                        multiplicaciones matemáticas enormes que consumen mucha memoria y procesador (si quieres conocer
-                        más sobre las matemáticas detrás de esto, ve a la sección de{" "}
-                        <PageLink to="gradient-descent">Descenso del Gradiente</PageLink>), por lo que es más eficiente
+                        Los datos se introducen en el algoritmo. Generalmente, por razones de coste computacional, el
+                        set de entrenamiento se divide en pequeños <strong>lotes (batches)</strong>. Internamente, el algoritmo ejecuta
+                        multiplicaciones matemáticas enormes que consumen mucha memoria y procesador, por lo que es más eficiente
                         crear pequeños fragmentos que se introducen secuencialmente. Cuando el algoritmo ha procesado
                         todos y cada uno de los lotes hasta completar el set de datos entero, decimos que ha completado
                         una <strong>«época» (epoch)</strong>.
@@ -105,7 +102,7 @@ export const train = {
                 caption: "Infografía: proceso de división y troceado del dataset",
             },
             2: {
-                title: "Predicción inicial (Adivinar)",
+                title: "Predicción inicial",
                 body: (
                     <>
                         El algoritmo procesa los datos que recibe para intentar predecir el resultado final. En este
@@ -117,10 +114,10 @@ export const train = {
                 caption: "Infografía: pasada hacia delante y predicción inicial de la salida",
             },
             3: {
-                title: "Cálculo del error (Medir)",
+                title: "Cálculo del error",
                 body: (
                     <>
-                        Comparamos el resultado que el modelo ha predicho con el resultado real (la salida esperada)
+                        Se compara el resultado que el modelo ha predicho con el resultado real (la salida esperada)
                         para saber exactamente cuánto se ha equivocado. Esta diferencia es el «error» o «pérdida»
                         (loss).
                     </>
@@ -129,11 +126,10 @@ export const train = {
                 caption: "Infografía: comparación mediante la función de pérdida y puntuación del error",
             },
             4: {
-                title: "Ajuste de parámetros (Ajustar / Optimizar)",
+                title: "Ajuste de parámetros",
                 body: (
                     <>
-                        A partir del error medido, el modelo ajusta sus parámetros internos (los mandos o
-                        configuraciones) para que en el siguiente intento el error sea menor. En las primeras vueltas,
+                        A partir del error medido, el modelo ajusta sus parámetros internos para que en la siguiente iteración el error sea menor. En las primeras vueltas,
                         el error será alto, pero a medida que el proceso se repite, los parámetros se van afinando para
                         que la predicción se acerque cada vez más a la salida real.
                     </>

@@ -24,6 +24,7 @@ export const common = {
         },
         openMenu: "Abrir menú",
         closeMenu: "Cerrar menú",
+        closeSubmenu: "Cerrar submenú",
         next: "Siguiente paso",
     },
 

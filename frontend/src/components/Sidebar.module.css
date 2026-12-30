@@ -1,12 +1,80 @@
+/* The main bar plus, when a section with several pages is open, its subbar. */
+.root {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  z-index: 50;
+}
+
 .sidebar {
+  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 0 0 var(--sidebar-width);
   min-height: 0;
   overflow-y: auto;
   border-right: 1px solid var(--border-subtle);
   background: var(--surface-card);
-  z-index: 50;
+  z-index: 1;
+}
+
+/* ── Subbar ── */
+.subbar {
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: var(--subbar-width);
+  padding: var(--space-5) var(--space-3);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  animation: subbarIn var(--duration-base) var(--ease-out);
+}
+
+@keyframes subbarIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+.subbarHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-3);
+}
+
+.subbarTitle {
+  padding-top: 5px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.subbarClose {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+}
+
+.subbarClose:hover {
+  color: var(--text-primary);
+  background: var(--surface-sunken);
+}
+
+/* Catches the click outside a subbar that was opened by click. */
+.dismiss {
+  position: fixed;
+  inset: 0;
 }
 
 /* ── Brand ── */
@@ -70,7 +138,7 @@
   padding: 0;
 }
 
-/* ── Dropdown ── */
+/* ── Section that opens the subbar ── */
 .item[data-within] {
   color: var(--accent-indigo);
 }
@@ -82,41 +150,24 @@
 .chevron {
   flex-shrink: 0;
   color: var(--text-muted);
-  transition: transform var(--duration-base) var(--ease-out);
+  transform: rotate(-90deg);
 }
 
-.item[aria-expanded="true"] .chevron {
-  transform: rotate(180deg);
+.item[aria-expanded="true"] {
+  background: var(--surface-sunken);
+  color: var(--text-primary);
 }
 
-.submenu {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows var(--duration-base) var(--ease-out),
-    visibility 0s linear var(--duration-base);
+.item[aria-expanded="true"][data-within] {
+  color: var(--accent-indigo);
 }
 
-.submenu[data-open] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows var(--duration-base) var(--ease-out);
+/* The active marker belongs to the main bar's edge. */
+.subbar .item[aria-current="page"]::before {
+  display: none;
 }
 
-.sublist {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-height: 0;
-  overflow: hidden;
-  margin-left: 20px;
-  padding: 0 0 0 var(--space-2);
-  border-left: 1px solid var(--border-default);
-  list-style: none;
-}
-
-.sublist .item {
+.item {
   min-height: 36px;
 }
 
@@ -275,7 +326,7 @@
 
 /* ── Off-canvas on narrow screens ── */
 @media (max-width: 1023px) {
-  .sidebar {
+  .root {
     position: fixed;
     inset: 0 auto 0 0;
     width: min(var(--sidebar-width), 86vw);
@@ -287,10 +338,26 @@
       visibility 0s linear var(--duration-slow);
   }
 
-  .sidebar[data-open] {
+  .root[data-open] {
     transform: none;
     visibility: visible;
     transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+
+  /* Second level of the drawer: covers the main list; its arrow goes back. */
+  .subbar {
+    inset: 0;
+    width: auto;
+    z-index: 2;
+    box-shadow: none;
+  }
+
+  .dismiss {
+    display: none;
   }
 
   .closeButton {

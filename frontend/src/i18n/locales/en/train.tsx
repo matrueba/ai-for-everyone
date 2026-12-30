@@ -68,7 +68,7 @@ export const train: Dict["train"] = {
             title: "Algorithm",
             body: (
                 <>
-                    As we will see in the <PageLink to="gradient-descent">Gradient Descent</PageLink> section, AI offers
+                    As we will see later on, AI offers
                     many algorithms depending on the problem to solve, with neural networks as today's main characters.
                     The algorithm is the underlying mathematical structure where the magic happens: it gives the model
                     the tools and the basic rules it needs to learn from data.
@@ -87,9 +87,8 @@ export const train: Dict["train"] = {
                 body: (
                     <>
                         The data is fed into the algorithm. For computational cost reasons, the training set is usually
-                        split into small batches. Internally the algorithm runs huge matrix multiplications that eat a
-                        lot of memory and CPU (if you want to know more about the math behind this, head to the{" "}
-                        <PageLink to="gradient-descent">Gradient Descent</PageLink> section), so it is more efficient to
+                        split into small <strong>batches</strong>. Internally the algorithm runs huge matrix multiplications that eat a
+                        lot of memory and CPU, so it is more efficient to
                         create small chunks that are fed in sequentially. Once the algorithm has processed every single
                         batch and completed the whole dataset, we say it has completed one{" "}
                         <strong>“epoch”</strong>.
@@ -99,7 +98,7 @@ export const train: Dict["train"] = {
                 caption: "Infographic: Dataset Batching & Splitting Process",
             },
             2: {
-                title: "Initial prediction (Guess)",
+                title: "Initial prediction",
                 body: (
                     <>
                         The algorithm processes the data it receives and tries to predict the final result. On this
@@ -111,10 +110,10 @@ export const train: Dict["train"] = {
                 caption: "Infographic: Forward Pass & Initial Output Prediction",
             },
             3: {
-                title: "Error computation (Measure)",
+                title: "Error computation",
                 body: (
                     <>
-                        We compare the result the model predicted against the real result (the expected output) to know
+                        The result the model predicted is compared against the real result (the expected output) to know
                         exactly how far off it was. That difference is the “error” or “loss”.
                     </>
                 ),
@@ -122,11 +121,11 @@ export const train: Dict["train"] = {
                 caption: "Infographic: Loss Function Comparison & Error Scoring",
             },
             4: {
-                title: "Parameter update (Adjust / Optimize)",
+                title: "Parameter update",
                 body: (
                     <>
-                        Based on the measured error, the model adjusts its internal parameters (its knobs and settings)
-                        so that the next attempt has a smaller error. On the first rounds the error will be high, but as
+                        Based on the measured error, the model adjusts its internal parameters
+                        so that the error is smaller on the next iteration. On the first rounds the error will be high, but as
                         the process repeats the parameters get fine-tuned and the prediction moves closer and closer to
                         the real output.
                     </>
