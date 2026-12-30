@@ -4,9 +4,10 @@ export const evaluation: Dict["evaluation"] = {
     title: "Evaluation",
     subtitle: "Explore model evaluation through interactive metrics and real-time loss visualizations.",
 
-    placeholder: {
-        title: "Section Under Construction",
-        body: "We are putting together the interactive evaluation experience. Here you will see how the model's metrics and loss are computed on test data.",
-        chip: "Awaiting script",
+    tabs: {
+        split: "Splitting the dataset",
+        metrics: "Evaluation metrics",
+        hyperparameters: "Hyperparameters",
+        regularization: "Regularization",
     },
 };

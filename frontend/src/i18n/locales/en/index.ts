@@ -8,6 +8,7 @@ import { inference } from "./inference";
 import { neuralnet } from "./neuralnet";
 import { visualizer } from "./visualizer";
 import { evaluation } from "./evaluation";
+import { unsupervised } from "./unsupervised";
 
 export const en: Dict = {
     common,
@@ -19,4 +20,5 @@ export const en: Dict = {
     neuralnet,
     visualizer,
     evaluation,
+    unsupervised,
 };

@@ -15,7 +15,7 @@ export const NavProvider = NavContext.Provider;
 /** Returns the page setter, or null outside the provider. */
 export const useNavigate = () => useContext(NavContext);
 
-export type NavGroupId = "history" | "supervised" | "networks" | "advanced";
+export type NavGroupId = "history" | "supervised" | "unsupervised" | "networks" | "advanced";
 
 export interface PageMeta {
     icon: IconName;
@@ -38,6 +38,7 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
     { id: "history", pages: ["history"] },
     { id: "supervised", icon: "book", pages: ["train", "gradient-descent", "inference", "evaluation"] },
+    { id: "unsupervised", icon: "shapes", pages: ["unsupervised-intro", "clustering", "dimensionality-reduction"] },
     { id: "networks", pages: ["neural-network"] },
     { id: "advanced", pages: ["visualizer"] },
 ];
@@ -49,6 +50,9 @@ const ICONS: Record<PageId, IconName> = {
     "gradient-descent": "trendingDown",
     inference: "target",
     evaluation: "flask",
+    "unsupervised-intro": "compass",
+    clustering: "cluster",
+    "dimensionality-reduction": "compress",
     "neural-network": "network",
     visualizer: "eye",
 };

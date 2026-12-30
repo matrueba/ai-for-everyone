@@ -11,6 +11,9 @@ export const common: Dict["common"] = {
         inference: "Inference",
         "neural-network": "Neural Networks",
         evaluation: "Evaluation",
+        "unsupervised-intro": "Introduction",
+        clustering: "Clustering",
+        "dimensionality-reduction": "Dimensionality reduction",
         visualizer: "Advanced models & LLMs",
     },
 
@@ -19,6 +22,7 @@ export const common: Dict["common"] = {
         groups: {
             history: "History of AI",
             supervised: "Fundamentals & supervised learning",
+            unsupervised: "Unsupervised learning",
             networks: "Neural Networks",
             advanced: "Advanced models & LLMs",
         },
@@ -26,6 +30,11 @@ export const common: Dict["common"] = {
         closeMenu: "Close menu",
         closeSubmenu: "Close submenu",
         next: "Next step",
+    },
+
+    comingSoon: {
+        body: "Section Under Construction",
+        chip: "Content to be defined",
     },
 
     sidebar: {

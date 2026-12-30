@@ -14,6 +14,9 @@ export type PageId =
     | "inference"
     | "neural-network"
     | "evaluation"
+    | "unsupervised-intro"
+    | "clustering"
+    | "dimensionality-reduction"
     | "visualizer";
 
 export type MenuLabels = Record<PageId, string>;
