@@ -221,13 +221,134 @@
 
 .tip {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--space-2);
-  margin: var(--space-4) 0 var(--space-10);
   font-size: var(--text-xs);
   color: var(--text-tertiary);
+}
+
+/* The slide takes the height left by the header and scales its text to it (cqh),
+   so every entry is readable without scrolling the page. */
+@media (min-width: 861px) {
+  .carousel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+  }
+
+  .viewport {
+    flex: 1;
+    min-height: 0;
+    container-type: size;
+  }
+
+  .track {
+    height: 100%;
+  }
+
+  .slide {
+    min-height: 0;
+    height: 100%;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .visual {
+    min-height: 0;
+  }
+
+  .content {
+    min-height: 0;
+    overflow-y: auto;
+    gap: clamp(var(--space-3), 4cqh, var(--space-6));
+    padding: clamp(var(--space-3), 5cqh, var(--space-12)) clamp(var(--space-5), 4cqw, var(--space-12));
+  }
+
+  .slideTitle {
+    font-size: clamp(1.25rem, 5.5cqh, var(--text-3xl));
+  }
+
+  .accentRule {
+    margin: clamp(var(--space-2), 2.5cqh, var(--space-4)) 0 clamp(var(--space-2), 3cqh, var(--space-5));
+  }
+
+  .description {
+    font-size: clamp(0.8125rem, 3cqh, 1.125rem);
+    line-height: 1.6;
+  }
+
+  .description[data-long] {
+    font-size: clamp(0.8125rem, 2.5cqh, 1.0625rem);
+    line-height: 1.5;
+  }
+
+  .controls {
+    padding-block: var(--space-2);
+  }
+
+  .milestones {
+    margin-top: clamp(var(--space-2), 3cqh, var(--space-5));
+  }
+}
+
+/* Narrow carousel: the picture becomes a strip so the text gets the full width. */
+@container (max-width: 900px) {
+  .slide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 68px minmax(0, 1fr);
+  }
+
+  .visualFallback > * {
+    display: none;
+  }
+
+  .yearBadge {
+    top: 18px;
+  }
+
+  .content {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .description {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .description[data-long] {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Short carousel: tighter text before resorting to an inner scroll. */
+@container (min-width: 1px) and (max-height: 480px) {
+  .content {
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  .description,
+  .description[data-long] {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .accentRule {
+    display: none;
+  }
+
+  .milestones li {
+    padding-block: 2px;
+  }
+}
+
+/* The keyboard hint is the first thing to go when the control bar gets tight. */
+@media (max-width: 1279px) {
+  .tip {
+    display: none;
+  }
 }
 
 @media (max-width: 860px) {

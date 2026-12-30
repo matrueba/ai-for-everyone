@@ -1,6 +1,23 @@
-/* Aligned with the page header (the page itself is wide for the playground tabs). */
-.theory {
-  max-width: var(--width-content);
+/* Two text columns on wide screens: wide cards, readable line length. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-5) var(--space-10);
+  align-items: start;
+}
+
+.columns > * + * {
+  margin-top: 0;
+}
+
+.columns + .columns {
+  margin-top: var(--space-8);
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .costGrid {
@@ -30,7 +47,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-top: var(--space-6);
 }
 
 .terms > div {
@@ -56,9 +72,4 @@
   margin: 0;
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
-}
-
-/* Keep paragraphs at a readable measure even when the card is wider */
-.theory :global(.prose) > p {
-  max-width: 75ch;
 }

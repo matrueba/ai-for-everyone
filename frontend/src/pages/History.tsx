@@ -15,28 +15,30 @@ import styles from "./History.module.css";
  * description, milestones and quote — comes from the active locale, keyed by id.
  */
 const SLIDE_META: { id: HistorySlideId; image: string; tone: Tone }[] = [
-    { id: 1, image: "/history/history_1943.png", tone: "indigo" },
-    { id: 2, image: "/history/history_1950.png", tone: "cyan" },
-    { id: 3, image: "/history/history_1956.png", tone: "orange" },
-    { id: 4, image: "/history/history_1958.png", tone: "green" },
-    { id: 5, image: "/history/history_1965.png", tone: "purple" },
-    { id: 6, image: "/history/history_1970.png", tone: "indigo" },
-    { id: 7, image: "/history/history_1986.png", tone: "cyan" },
-    { id: 8, image: "/history/history_1989.png", tone: "orange" },
-    { id: 9, image: "/history/history_1997.png", tone: "green" },
-    { id: 10, image: "/history/history_1998.png", tone: "purple" },
-    { id: 11, image: "/history/history_2006.png", tone: "indigo" },
-    { id: 12, image: "/history/history_2007.png", tone: "cyan" },
-    { id: 13, image: "/history/history_2011.png", tone: "orange" },
-    { id: 14, image: "/history/history_2012.png", tone: "green" },
-    { id: 15, image: "/history/history_2014.png", tone: "purple" },
-    { id: 16, image: "/history/history_2016.png", tone: "indigo" },
-    { id: 17, image: "/history/history_2017.png", tone: "cyan" },
-    { id: 18, image: "/history/history_2020.png", tone: "orange" },
-    { id: 19, image: "/history/history_2023.png", tone: "purple" },
+    { id: 1, image: "/history/history_1943.webp", tone: "indigo" },
+    { id: 2, image: "/history/history_1950.webp", tone: "cyan" },
+    { id: 3, image: "/history/history_1956.webp", tone: "orange" },
+    { id: 4, image: "/history/history_1958.webp", tone: "green" },
+    { id: 5, image: "/history/history_1965.webp", tone: "purple" },
+    { id: 6, image: "/history/history_1970.webp", tone: "indigo" },
+    { id: 7, image: "/history/history_1986.webp", tone: "cyan" },
+    { id: 8, image: "/history/history_1989.webp", tone: "orange" },
+    { id: 9, image: "/history/history_1997.webp", tone: "green" },
+    { id: 10, image: "/history/history_1998.webp", tone: "purple" },
+    { id: 11, image: "/history/history_2006.webp", tone: "indigo" },
+    { id: 12, image: "/history/history_2007.webp", tone: "cyan" },
+    { id: 13, image: "/history/history_2011.webp", tone: "orange" },
+    { id: 14, image: "/history/history_2012.webp", tone: "green" },
+    { id: 15, image: "/history/history_2014.webp", tone: "purple" },
+    { id: 16, image: "/history/history_2016.webp", tone: "indigo" },
+    { id: 17, image: "/history/history_2017.webp", tone: "cyan" },
+    { id: 18, image: "/history/history_2020.webp", tone: "orange" },
+    { id: 19, image: "/history/history_2023.webp", tone: "purple" },
 ];
 
 const SWIPE_THRESHOLD = 50;
+/** Characters from which a description is set smaller, so its slide still fits on one screen. */
+const LONG_DESCRIPTION = 550;
 
 const History: React.FC = () => {
     const t = useT("history");
@@ -89,7 +91,7 @@ const History: React.FC = () => {
         setMissingImages((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
 
     return (
-        <Page width="content">
+        <Page width="wide" fill>
             <PageHeader page="history" title={t.title} subtitle={t.subtitle} />
 
             <Card padding="none" className={styles.carousel} data-tone={activeMeta.tone}>
@@ -143,7 +145,7 @@ const History: React.FC = () => {
                                         <div>
                                             <h2 className={styles.slideTitle}>{slide.title}</h2>
                                             <div className={styles.accentRule} />
-                                            <p className={styles.description}>{slide.description}</p>
+                                            <p className={styles.description} data-long={slide.description.length > LONG_DESCRIPTION || undefined}>{slide.description}</p>
                                             {slide.milestones.length > 0 && (
                                                 <ul className={styles.milestones}>
                                                     {slide.milestones.map((m) => (
@@ -181,19 +183,20 @@ const History: React.FC = () => {
                         {currentIndex + 1} / {total}
                     </span>
 
+                    <p className={styles.tip}>
+                        <Icon name="lightbulb" size={14} />
+                        <span>
+                            {t.keyboardTip.prefix} <Kbd>←</Kbd> {t.keyboardTip.middle} <Kbd>→</Kbd> {t.keyboardTip.suffix}
+                        </span>
+                    </p>
+
                     <div className={styles.arrows}>
                         <Button variant="secondary" iconOnly icon="arrowLeft" onClick={handlePrev} aria-label={t.prevSlide} />
                         <Button variant="secondary" iconOnly icon="arrowRight" onClick={handleNext} aria-label={t.nextSlide} />
+                        <NextStep from="history" compact />
                     </div>
                 </div>
             </Card>
-
-            <p className={styles.tip}>
-                <Icon name="lightbulb" size={14} />
-                {t.keyboardTip.prefix} <Kbd>←</Kbd> {t.keyboardTip.middle} <Kbd>→</Kbd> {t.keyboardTip.suffix}
-            </p>
-
-            <NextStep from="history" />
         </Page>
     );
 };

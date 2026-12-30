@@ -17,7 +17,7 @@ const Visualizer: React.FC = () => {
         page="visualizer"
         title={t.title}
         subtitle={t.subtitle}
-        actions={
+        tabs={
           <Tabs<Tab>
             label={t.title}
             value={activeTab}

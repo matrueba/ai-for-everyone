@@ -8,10 +8,10 @@ import styles from './Train.module.css';
 
 /** Image of each step of the cycle; the copy comes from the active locale. */
 const STEP_IMAGES = {
-    1: '/step1_batches.png',
-    2: '/step2_forward.png',
-    3: '/step3_loss.png',
-    4: '/step4_optimization.png',
+    1: '/step1_batches.webp',
+    2: '/step2_forward.webp',
+    3: '/step3_loss.webp',
+    4: '/step4_optimization.webp',
 } as const;
 
 const Train: React.FC = () => {
@@ -19,12 +19,12 @@ const Train: React.FC = () => {
     const elements = t.elements;
 
     return (
-        <Page width="prose">
+        <Page width="wide">
             <PageHeader page="train" title={t.header.title} subtitle={t.header.subtitle} />
 
             <Stack gap="lg">
                 <Card as="section" padding="lg">
-                    <div className="prose">
+                    <div className={`prose ${styles.intro}`}>
                         <p>{t.intro.p1}</p>
                         <p>{t.intro.p2}</p>
                     </div>
@@ -96,19 +96,21 @@ const Train: React.FC = () => {
                                 <li key={n} className={styles.timelineItem}>
                                     <StepBadge variant="solid" size="md">{n}</StepBadge>
                                     <div className={styles.timelineBody}>
-                                        <h3 className={styles.stepTitle}>{step.title}</h3>
-                                        <p className="prose">{step.body}</p>
+                                        <div className={styles.stepText}>
+                                            <h3 className={styles.stepTitle}>{step.title}</h3>
+                                            <p className="prose">{step.body}</p>
 
-                                        {n === 3 && (
-                                            <Callout icon="target" title={t.cycle.analogies.dartboard.title}>
-                                                <p>{t.cycle.analogies.dartboard.body}</p>
-                                            </Callout>
-                                        )}
-                                        {n === 4 && (
-                                            <Callout icon="sliders" title={t.cycle.analogies.mixer.title}>
-                                                <p>{t.cycle.analogies.mixer.body}</p>
-                                            </Callout>
-                                        )}
+                                            {n === 3 && (
+                                                <Callout icon="target" title={t.cycle.analogies.dartboard.title}>
+                                                    <p>{t.cycle.analogies.dartboard.body}</p>
+                                                </Callout>
+                                            )}
+                                            {n === 4 && (
+                                                <Callout icon="sliders" title={t.cycle.analogies.mixer.title}>
+                                                    <p>{t.cycle.analogies.mixer.body}</p>
+                                                </Callout>
+                                            )}
+                                        </div>
 
                                         <Figure src={STEP_IMAGES[n]} alt={step.imageAlt} caption={step.caption} />
                                     </div>

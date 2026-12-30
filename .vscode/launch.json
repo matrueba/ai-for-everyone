@@ -11,7 +11,25 @@
             "program": "${workspaceFolder}/backend/main.py",
             "console": "integratedTerminal",
             "python": "${workspaceFolder}/.venv/bin/python"
-
+        },
+        {
+            "name": "Frontend: Vite",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run dev -- --port 5173 --strictPort",
+            "cwd": "${workspaceFolder}/frontend",
+            "serverReadyAction": {
+                "pattern": "ready in",
+                "uriFormat": "http://localhost:5173",
+                "action": "openExternally"
+            }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Backend + Frontend",
+            "configurations": ["Python Debugger: Main", "Frontend: Vite"],
+            "stopAll": true
         }
     ]
 }

@@ -15,7 +15,7 @@ export const NavProvider = NavContext.Provider;
 /** Returns the page setter, or null outside the provider. */
 export const useNavigate = () => useContext(NavContext);
 
-export type NavGroupId = "fundamentals" | "networks";
+export type NavGroupId = "history" | "supervised" | "networks" | "advanced";
 
 export interface PageMeta {
     icon: IconName;
@@ -24,10 +24,22 @@ export interface PageMeta {
     group?: NavGroupId;
 }
 
-/** Learning path: the order here is the order of the sidebar and the step numbers. */
-export const NAV_GROUPS: { id: NavGroupId; pages: PageId[] }[] = [
-    { id: "fundamentals", pages: ["history", "train", "gradient-descent", "inference", "evaluation"] },
-    { id: "networks", pages: ["neural-network", "visualizer"] },
+export interface NavGroup {
+    id: NavGroupId;
+    pages: PageId[];
+    /** Icon of the dropdown trigger; only sections with several pages have one. */
+    icon?: IconName;
+}
+
+/**
+ * Learning path: the order here is the order of the sidebar and the step numbers.
+ * A section with one page is a direct link; with several, it is a dropdown.
+ */
+export const NAV_GROUPS: NavGroup[] = [
+    { id: "history", pages: ["history"] },
+    { id: "supervised", icon: "book", pages: ["train", "gradient-descent", "inference", "evaluation"] },
+    { id: "networks", pages: ["neural-network"] },
+    { id: "advanced", pages: ["visualizer"] },
 ];
 
 const ICONS: Record<PageId, IconName> = {

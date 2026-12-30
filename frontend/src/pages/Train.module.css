@@ -1,12 +1,29 @@
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-5) var(--space-10);
+}
+
+.intro > * + * {
+  margin-top: 0;
+}
+
 .lead {
   margin-bottom: var(--space-6);
 }
 
 /* ── Elements A/B/C ── */
 .elements {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: var(--space-4);
+}
+
+/* The dataset card holds the table, so it stands beside the other two. */
+@media (min-width: 1280px) {
+  .elements > :first-child {
+    grid-row: span 2;
+  }
 }
 
 .elementTitle {
@@ -49,6 +66,8 @@
 }
 
 .table th {
+  white-space: normal;
+  vertical-align: bottom;
   font-size: var(--text-xs);
   font-weight: 700;
   color: var(--text-tertiary);
@@ -95,10 +114,24 @@
 }
 
 .timelineBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  gap: var(--space-4) var(--space-10);
+  align-items: start;
+  min-width: 0;
+}
+
+.stepText {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .timelineBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .stepTitle {
