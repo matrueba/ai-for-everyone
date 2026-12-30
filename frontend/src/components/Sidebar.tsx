@@ -6,6 +6,7 @@ import { THEMES, useTheme } from "../theme";
 import type { Theme } from "../theme";
 import type { PageId } from "../i18n/content-types";
 import { NAV_GROUPS, PAGE_META, formatStep } from "../navigation";
+import type { NavGroup, NavGroupId } from "../navigation";
 import { fetchHealth } from "../api";
 import styles from "./Sidebar.module.css";
 
@@ -51,6 +52,27 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, onNavigate, open, onClose
   const { theme, setTheme } = useTheme();
   const status = useBackendStatus();
 
+  // A dropdown is open while pinned (click, or the active page lives inside it) or
+  // hovered. Hover lasts until the pointer leaves the whole nav, so the items below
+  // don't shift under the cursor on the way to them.
+  const activeGroup = PAGE_META[activePage].group ?? null;
+  const [pinnedGroup, setPinnedGroup] = useState<NavGroupId | null>(activeGroup);
+  const [hoveredGroup, setHoveredGroup] = useState<NavGroupId | null>(null);
+  const [prevActiveGroup, setPrevActiveGroup] = useState<NavGroupId | null>(activeGroup);
+  if (prevActiveGroup !== activeGroup) {
+    setPrevActiveGroup(activeGroup);
+    setPinnedGroup(activeGroup);
+  }
+
+  const toggleGroup = (id: NavGroupId) => {
+    if (pinnedGroup === id) {
+      setPinnedGroup(null);
+      setHoveredGroup(null);
+    } else {
+      setPinnedGroup(id);
+    }
+  };
+
   const statusLabel = {
     checking: t.sidebar.backendChecking,
     online: t.sidebar.backendOnline,
@@ -78,6 +100,37 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, onNavigate, open, onClose
     );
   };
 
+  const renderGroup = (group: NavGroup) => {
+    const expanded = pinnedGroup === group.id || hoveredGroup === group.id;
+    const panelId = `nav-group-${group.id}`;
+    return (
+      <li
+        key={group.id}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHoveredGroup(group.id);
+        }}
+      >
+        <button
+          type="button"
+          className={styles.item}
+          data-within={activeGroup === group.id || undefined}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={() => toggleGroup(group.id)}
+        >
+          <span className={styles.itemIcon}>
+            <Icon name={group.icon ?? "layers"} size={17} />
+          </span>
+          <span className={styles.itemLabel}>{t.nav.groups[group.id]}</span>
+          <Icon name="chevronDown" size={16} className={styles.chevron} />
+        </button>
+        <div id={panelId} className={styles.submenu} data-open={expanded || undefined} inert={!expanded}>
+          <ul className={styles.sublist}>{group.pages.map(renderItem)}</ul>
+        </div>
+      </li>
+    );
+  };
+
   return (
     <aside id="app-sidebar" className={styles.sidebar} data-open={open || undefined}>
       <div className={styles.brandRow}>
@@ -92,15 +145,11 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, onNavigate, open, onClose
         </button>
       </div>
 
-      <nav className={styles.nav} aria-label={t.nav.label}>
-        <ul className={styles.list}>{renderItem("home")}</ul>
-
-        {NAV_GROUPS.map((group) => (
-          <div key={group.id} className={styles.group}>
-            <p className={styles.groupLabel}>{t.nav.groups[group.id]}</p>
-            <ul className={styles.list}>{group.pages.map(renderItem)}</ul>
-          </div>
-        ))}
+      <nav className={styles.nav} aria-label={t.nav.label} onPointerLeave={() => setHoveredGroup(null)}>
+        <ul className={styles.list}>
+          {renderItem("home")}
+          {NAV_GROUPS.map((group) => (group.pages.length === 1 ? group.pages.map(renderItem) : renderGroup(group)))}
+        </ul>
       </nav>
 
       <div className={styles.footer}>

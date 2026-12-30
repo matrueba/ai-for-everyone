@@ -10,11 +10,11 @@ const TheoryContent: React.FC = () => {
     const t = useT('gradient').theory;
 
     return (
-        <div className={`${styles.theory} animate-in`}>
-            <Stack gap="lg">
+        <div className="animate-in">
+            <Stack gap="md">
                 <Card as="section" padding="lg">
                     <SectionTitle step={1}>{t.optimization.heading}</SectionTitle>
-                    <div className="prose">
+                    <div className={`prose ${styles.columns}`}>
                         <p>{t.optimization.p1}</p>
                         <p>{t.optimization.p2}</p>
                     </div>
@@ -22,7 +22,7 @@ const TheoryContent: React.FC = () => {
 
                 <Card as="section" padding="lg">
                     <SectionTitle step={2}>{t.cost.heading}</SectionTitle>
-                    <div className="prose">
+                    <div className={`prose ${styles.columns}`}>
                         <p>{t.cost.p1}</p>
                         <p>{t.cost.p2}</p>
                     </div>
@@ -42,39 +42,47 @@ const TheoryContent: React.FC = () => {
 
                 <Card as="section" padding="lg">
                     <SectionTitle step={3}>{t.analogy.heading}</SectionTitle>
-                    <div className="prose">
-                        <p>{t.analogy.p1}</p>
-                        <Figure src="/gradient_descent_math.png" alt={t.analogy.mathAlt} />
-                        <p>{t.analogy.lead}</p>
-                        <Callout icon="lightbulb">
-                            <p>{t.analogy.quote}</p>
-                        </Callout>
-                        <Figure src="/gradient_descent.png" alt={t.analogy.descentAlt} caption={t.analogy.descentCaption} />
-                        <p>{t.analogy.p2}</p>
-                        <p>{t.analogy.p3}</p>
+                    <div className={styles.columns}>
+                        <div className="prose">
+                            <p>{t.analogy.p1}</p>
+                            <p>{t.analogy.lead}</p>
+                            <Callout icon="lightbulb">
+                                <p>{t.analogy.quote}</p>
+                            </Callout>
+                        </div>
+                        <Figure src="/gradient_descent_math.webp" alt={t.analogy.mathAlt} />
+                    </div>
+                    <div className={styles.columns}>
+                        <Figure src="/gradient_descent.webp" alt={t.analogy.descentAlt} caption={t.analogy.descentCaption} />
+                        <div className="prose">
+                            <p>{t.analogy.p2}</p>
+                            <p>{t.analogy.p3}</p>
+                        </div>
                     </div>
                 </Card>
 
                 <Card as="section" padding="lg">
                     <SectionTitle step={4}>{t.math.heading}</SectionTitle>
-                    <div className="prose">
-                        <p>{t.math.p1}</p>
-                        <Formula>w = w - η ∇ J(w)</Formula>
+                    <div className={styles.columns}>
+                        <div className={styles.rule}>
+                            <p className="prose">{t.math.p1}</p>
+                            <Formula>w = w - η ∇ J(w)</Formula>
+                        </div>
+                        <dl className={styles.terms}>
+                            <div>
+                                <dt>w</dt>
+                                <dd>{t.math.terms.weights}</dd>
+                            </div>
+                            <div>
+                                <dt>∇ J(w)</dt>
+                                <dd>{t.math.terms.gradient}</dd>
+                            </div>
+                            <div>
+                                <dt>η</dt>
+                                <dd>{t.math.terms.learningRate}</dd>
+                            </div>
+                        </dl>
                     </div>
-                    <dl className={styles.terms}>
-                        <div>
-                            <dt>w</dt>
-                            <dd>{t.math.terms.weights}</dd>
-                        </div>
-                        <div>
-                            <dt>∇ J(w)</dt>
-                            <dd>{t.math.terms.gradient}</dd>
-                        </div>
-                        <div>
-                            <dt>η</dt>
-                            <dd>{t.math.terms.learningRate}</dd>
-                        </div>
-                    </dl>
                 </Card>
 
                 <NextStep from="gradient-descent">{t.cta}</NextStep>

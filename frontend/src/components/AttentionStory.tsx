@@ -19,7 +19,7 @@ const AttentionStory: React.FC<AttentionStoryProps> = ({ onTryIt }) => {
   const story = t.story;
 
   return (
-    <Card padding="lg" className={`${styles.story} animate-in`}>
+    <Card padding="lg" className="animate-in">
       <CardHeader title={story.heading} icon="book" />
 
       <ol className={styles.sections}>

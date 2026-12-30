@@ -9,12 +9,14 @@ type PageWidth = "prose" | "content" | "wide";
 
 interface PageProps {
     width?: PageWidth | undefined;
+    /** Take exactly the visible height on wide screens, so a flexible child can fit without page scroll. */
+    fill?: boolean | undefined;
     children: React.ReactNode;
 }
 
 /** Centered column with the page gutter; `width` picks the reading or the workspace measure. */
-export const Page: React.FC<PageProps> = ({ width = "content", children }) => (
-    <div className={`${styles.page} animate-in`} data-width={width}>
+export const Page: React.FC<PageProps> = ({ width = "content", fill = false, children }) => (
+    <div className={`${styles.page} animate-in`} data-width={width} data-fill={fill || undefined}>
         {children}
     </div>
 );
@@ -24,17 +26,17 @@ interface PageHeaderProps {
     page?: PageId | undefined;
     title: React.ReactNode;
     subtitle?: React.ReactNode;
-    /** Right-aligned slot (tabs, scenario picker…); wraps below the title on narrow screens. */
-    actions?: React.ReactNode;
+    /** The page's `Tabs`, centered on their own row below the title. */
+    tabs?: React.ReactNode;
 }
 
-export const PageHeader: React.FC<PageHeaderProps> = ({ page, title, subtitle, actions }) => {
+export const PageHeader: React.FC<PageHeaderProps> = ({ page, title, subtitle, tabs }) => {
     const t = useT("common");
     const meta = page ? PAGE_META[page] : undefined;
 
     return (
         <header className={styles.header}>
-            <div className={styles.heading}>
+            <div>
                 {meta?.group && meta.step !== undefined && (
                     <p className={styles.eyebrow}>
                         <Icon name={meta.icon} size={14} />
@@ -45,7 +47,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ page, title, subtitle, a
                 <h1 className={styles.title}>{title}</h1>
                 {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
             </div>
-            {actions && <div className={styles.actions}>{actions}</div>}
+            {tabs && <div className={styles.tabs}>{tabs}</div>}
         </header>
     );
 };

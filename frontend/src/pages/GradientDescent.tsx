@@ -18,7 +18,7 @@ const GradientDescent: React.FC = () => {
                 page="gradient-descent"
                 title={t.title}
                 subtitle={t.subtitle}
-                actions={
+                tabs={
                     <Tabs<Tab>
                         label={t.title}
                         value={activeTab}

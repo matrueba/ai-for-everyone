@@ -149,7 +149,7 @@ const LogisticRegressionContent: React.FC = () => {
 
                         <p>{t.p2}</p>
 
-                        <Figure src="/sigmoid_function.png" alt={t.sigmoidAlt} caption={t.sigmoidCaption} />
+                        <Figure src="/sigmoid_function.webp" alt={t.sigmoidAlt} caption={t.sigmoidCaption} />
 
                         <h4 className={styles.subheading}>{t.modelHeading}</h4>
                         <p>{t.modelLead}</p>

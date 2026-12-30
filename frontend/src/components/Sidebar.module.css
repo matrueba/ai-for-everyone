@@ -59,9 +59,6 @@
 
 /* ── Navigation ── */
 .nav {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
   padding: var(--space-2) var(--space-3);
 }
 
@@ -73,13 +70,59 @@
   padding: 0;
 }
 
-.groupLabel {
-  margin: 0 var(--space-3) var(--space-2);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+/* ── Dropdown ── */
+.item[data-within] {
+  color: var(--accent-indigo);
+}
+
+.item[data-within] .itemIcon {
+  color: inherit;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.item[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.submenu[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--duration-base) var(--ease-out);
+}
+
+.sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: hidden;
+  margin-left: 20px;
+  padding: 0 0 0 var(--space-2);
+  border-left: 1px solid var(--border-default);
+  list-style: none;
+}
+
+.sublist .item {
+  min-height: 36px;
+}
+
+/* The active marker belongs to the sidebar edge; the submenu clips it. */
+.sublist .item[aria-current="page"]::before {
+  display: none;
 }
 
 .item {

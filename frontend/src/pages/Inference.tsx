@@ -327,7 +327,7 @@ const Inference: React.FC = () => {
                 page="inference"
                 title={t.title}
                 subtitle={t.subtitle}
-                actions={
+                tabs={
                     <Tabs<InferenceScenarioId>
                         label={t.title}
                         value={activeTab}

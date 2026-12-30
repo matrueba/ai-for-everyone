@@ -1,19 +1,12 @@
 import type { Dict } from "../../dict";
 
 export const home: Dict["home"] = {
-    eyebrow: "Learn AI by exploring",
     title: "AI for Everyone",
     subtitle:
-        "An interactive journey through the inner workings of modern AI, from the first models to Transformers. Visualize, experiment and understand every piece.",
+        "A fun, interactive journey through the inner workings of modern AI: Play, experiment, learn and understand the technology that is changing our world",
 
     actions: {
         start: "Start the journey",
-        visualizer: "Open the Attention Visualizer",
-    },
-
-    path: {
-        heading: "The journey",
-        lead: "Seven stops, from the basics to attention inside a Transformer. Follow them in order or jump to the one you care about.",
     },
 
     sections: {
@@ -25,6 +18,4 @@ export const home: Dict["home"] = {
         "neural-network": "Drag a point and see which neurons light up in a real network.",
         visualizer: "Inspect how tokens attend to each other, layer by layer and head by head.",
     },
-
-    comingSoon: "Coming soon",
 };

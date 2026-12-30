@@ -4,7 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-"AI for Everyone" (lllm-explained) is an educational web app that explains how LLMs/Transformers and basic ML models work through interactive visualizations (attention heatmaps, gradient descent on cost surfaces, Adam optimizer steps, linear/logistic regression inference). It is a FastAPI backend + React/Vite frontend, split into two independent apps that talk over HTTP. Most UI copy is written in Spanish.
+"AI for Everyone" (lllm-explained) is an educational web app that explains how LLMs/Transformers and basic ML models work through interactive visualizations (attention heatmaps, gradient descent on cost surfaces, Adam optimizer steps, linear/logistic regression inference). It is a FastAPI backend + React/Vite frontend, split into two independent apps that talk over HTTP. The UI is bilingual (Spanish and English); see "Content language".
+
+## Content language
+
+The user supplies all content and scripts in Spanish. Whenever you add or change user-facing text, also write the English translation in the same change, so the app shows it when English is selected:
+- Keep the user's Spanish script as written: don't reword, shorten, extend or reorder it unless the user explicitly asks. This also covers script text already in the app when you change layout or code around it. Two kinds of mistakes are handled differently:
+  - Typos, spelling and grammar: correct them directly, changing only what is wrong, and list the corrections in your reply.
+  - Conceptual or factual errors (dates, names, formulas, technical explanations): never change them on your own; leave the text as is, explain the problem and ask the user. If it is unclear which kind it is, ask.
+- Spanish goes in `frontend/src/i18n/locales/es/` (source of truth: `Dict` in `i18n/dict.ts` is derived from it) and English in the matching file of `locales/en/`, under the same keys. A missing or renamed key is a type error, but `npm run build` does not type-check; run `npx tsc --noEmit --ignoreDeprecations 6.0` from `frontend/`.
+- Never hardcode visible text in components (including `alt`, `aria-label`, chart labels and captions); read it with `useT`.
+- Translate naturally rather than word for word, keeping standard ML terminology. Don't ask the user for the English text.
 
 ## Commands
 
@@ -29,7 +39,7 @@ uv add <pkg>                                     # add a dependency (updates pyp
 ```
 There is no backend test suite configured (no pytest present); `httpx` is in the `dev` group so `fastapi.testclient.TestClient` works.
 
-The frontend expects the backend at `http://localhost:8000` (hardcoded `API_BASE` in [frontend/src/api.ts](frontend/src/api.ts)) — run both simultaneously for the app to work end to end.
+The frontend expects the backend at `http://localhost:8000` (hardcoded `API_BASE` in [frontend/src/api.ts](frontend/src/api.ts)) — run both simultaneously for the app to work end to end. In VS Code, the "Backend + Frontend" compound in `.vscode/launch.json` starts the two together.
 
 ## Architecture
 
@@ -50,13 +60,13 @@ The frontend expects the backend at `http://localhost:8000` (hardcoded `API_BASE
 
 ### Frontend: `frontend/src/`
 - `App.tsx` — single-page shell with client-side state-based routing (no router library): `activePage` state picks which page component renders; navigation is done via `Sidebar`'s `setActivePage` callback, not URLs.
-- `components/Sidebar.tsx` — nav menu rendered from `NAV_GROUPS` in `navigation.tsx`, plus language/theme switchers and a backend status dot that polls `/api/health`. Page components are mapped by id in the `PAGES` record in `App.tsx`.
+- `components/Sidebar.tsx` — nav menu rendered from `NAV_GROUPS` in `navigation.tsx` (a section with one page is a direct link, one with several is a dropdown opened by hover or click), plus language/theme switchers and a backend status dot that polls `/api/health`. Page components are mapped by id in the `PAGES` record in `App.tsx`.
 - `pages/` — one component per top-level section (Home, History, Train, GradientDescent, Inference, Evaluation, Visualizer). Each page is largely self-contained and composes components from `components/`.
 - `components/backprop/` — everything backing the Gradient Descent page: `TheoryContent` (explanatory text), `LinearRegressionContent`/`LogisticRegressionContent` (interactive tabs), `RegressionPlot(3D)`/`LogisticRegressionPlot(3D)`/`CostSurface`/`Backprop3D` (d3 2D charts and Three.js 3D scenes of gradient descent paths and cost surfaces), `types.ts` (shared prop/data types).
 - `components/AttentionPlayground.tsx`, `AttentionStory.tsx`, `AttentionHeatmap.tsx`, `AttentionLines.tsx`, `MatrixView.tsx` — the Visualizer page's interactive theory walkthrough and live attention playground (heatmaps and Q/K/V matrix views driven by `/api/attention` responses).
 - `api.ts` — thin fetch wrappers for all backend calls; add new response interfaces and fetch functions here rather than calling `fetch` directly from components.
 - 2D charts and token/attention diagrams use `d3`. 3D scenes use React Three Fiber + drei (three.js) through the shared pieces in `components/three/`: `Scene3D` (canvas, lights, constrained `OrbitControls`, reset button, legend strip, DOM label layer), `Axes3D`, `Surface`/`Contours` (height field + d3-contour iso-lines), `Points`/`Residuals`, `DescentPath` (animated ball, trail, −∇ arrow), `Legend`, and `scale.ts` (every scene maps data into the same world box: x→[-1,1], second input→depth, value→up). Axis labels go through `useLabels` (`labels.tsx`), not drei `<Html>`, which mounts one React root per label.
 - Styling is plain CSS, no Tailwind. Global layers in `src/styles/` (imported by `index.css`): `tokens.css` (colour/spacing/type/radius/shadow tokens for light and `[data-theme="dark"]`), `base.css` (reset, focus ring, range inputs, keyframes, `.animate-in`, `.visually-hidden`), `tones.css` (`data-tone="indigo|purple|cyan|orange|green|red|neutral"` sets `--tone`/`--tone-soft`/…), `prose.css` (`.prose` for long-form text plus the inline helpers `.mono`/`.tone-*` used inside locale JSX). Component styles are CSS Modules (`X.module.css` next to `X.tsx`); always use the tokens (`var(--accent-indigo)`, `var(--surface-card)`, …), never raw hex, so dark mode keeps working.
-- Shared UI primitives live in `components/ui/`: `Page`/`PageHeader`/`Stack`, `Card`/`CardHeader`, `Button`, `Tabs` (the only tab/segmented control style), `Bits` (`StepBadge`, `SectionTitle`, `Callout`, `Formula`, `Slider`, `Stat`, `Figure`, `Status`, `Kbd`), `NextStep`, and `Icon` (inline SVG set; don't use emoji as icons). Build pages from these instead of ad-hoc markup.
+- Shared UI primitives live in `components/ui/`: `Page` (`fill` fits the page to the visible height, used by Home and History)/`PageHeader` (`tabs` slot, centered)/`Stack`, `Card`/`CardHeader`, `Button`, `Tabs` (the only tab/segmented control style), `Bits` (`StepBadge`, `SectionTitle`, `Callout`, `Formula`, `Slider`, `Stat`, `Figure`, `Status`, `Kbd`), `NextStep`, and `Icon` (inline SVG set; don't use emoji as icons). Build pages from these instead of ad-hoc markup.
 - Theme: `theme.tsx` (`ThemeProvider`/`useTheme`, light (default) or dark, stored in localStorage `aife.theme`) sets `data-theme` on `<html>`; an inline script in `index.html` applies it before first paint. WebGL materials and SVG presentation attributes can't read CSS variables, so they take colours from `components/charts/chartTheme.ts` (`useChartTheme`, mirrors `tokens.css`); d3 charts use `.style("fill", "var(--…)")`.
-- Navigation/learning path: `navigation.tsx` defines `NAV_GROUPS`, `PAGE_META` (icon, step number, group) and `PATH_ORDER`; the sidebar, page eyebrows, Home cards and `NextStep` all derive from it. Below 1024px the sidebar becomes an off-canvas drawer opened from the top bar in `App.tsx`.
+- Navigation/learning path: `navigation.tsx` defines `NAV_GROUPS`, `PAGE_META` (icon, step number, group) and `PATH_ORDER`; the sidebar, page eyebrows and `NextStep` all derive from it. Below 1024px the sidebar becomes an off-canvas drawer opened from the top bar in `App.tsx`.
