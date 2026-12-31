@@ -11,6 +11,7 @@ export const common = {
         inference: "Inferencia",
         "neural-network": "Redes Neuronales",
         evaluation: "Evaluación",
+        "model-training": "Entrena los modelos",
         "unsupervised-intro": "Introducción",
         clustering: "Clustering",
         "dimensionality-reduction": "Reducción dimensional",
@@ -30,6 +31,8 @@ export const common = {
         closeMenu: "Cerrar menú",
         closeSubmenu: "Cerrar submenú",
         next: "Siguiente paso",
+        skipTo: "O salta directamente a",
+        recommended: "Recomendado",
     },
 
     comingSoon: {

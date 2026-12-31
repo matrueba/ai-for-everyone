@@ -1,0 +1,209 @@
+/* Two text columns on wide screens, as in the other theory pages. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: var(--space-5) var(--space-10);
+  align-items: start;
+}
+
+.columns > * + * {
+  margin-top: 0;
+}
+
+.heading {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xl);
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+.lead {
+  margin-top: var(--space-8);
+}
+
+/* ── Definition cards ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Formulas line up at the bottom of the cards in a row. */
+.item > p {
+  flex: 1;
+}
+
+.itemTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.accuracy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.symbols {
+  margin-top: var(--space-4);
+}
+
+/* ── Dataset split ── */
+.swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--tone);
+}
+
+.splitBar {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.splitBar > span {
+  flex-basis: 0;
+  padding: var(--space-3) 0;
+  border-bottom: 4px solid var(--tone);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--tone-strong);
+  background: var(--tone-soft);
+}
+
+/* ── Confusion matrix ── */
+.matrix {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  border-collapse: separate;
+  border-spacing: 6px;
+  table-layout: fixed;
+}
+
+.matrix th {
+  padding: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--text-secondary);
+}
+
+/* Label columns only as wide as their text, so the cells get the room. */
+.axisCol {
+  width: 56px;
+}
+
+.labelCol {
+  width: 72px;
+}
+
+.matrix .axis {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cell {
+  padding: var(--space-5) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--tone-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+  color: var(--tone-strong);
+  background: var(--tone-soft);
+}
+
+.matrix[data-compact] .cell {
+  padding: var(--space-3) var(--space-1);
+  font-size: var(--text-base);
+}
+
+.cell[data-dimmed] {
+  opacity: 0.4;
+}
+
+/* ── Regularization ── */
+.costs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  margin-top: var(--space-6);
+}
+
+/* Keeps a term of a formula whole when the line wraps on narrow screens. */
+.unbroken {
+  white-space: nowrap;
+}
+
+/* Error levels for underfitting, good fit and overfitting. */
+.fits {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+}
+
+.fits th {
+  padding: var(--space-2);
+  font-weight: 600;
+  text-align: center;
+  vertical-align: bottom;
+  color: var(--text-secondary);
+}
+
+.fits th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.fits tbody th {
+  font-weight: 700;
+  vertical-align: middle;
+  color: var(--text-primary);
+}
+
+.level {
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--tone-border);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-align: center;
+  color: var(--tone-strong);
+  background: var(--tone-soft);
+}
+
+@media (max-width: 640px) {
+  .fits thead th {
+    padding-inline: 0;
+    font-size: var(--text-xs);
+  }
+
+  /* Three-digit counts stay on one line. */
+  .matrix[data-compact] .cell {
+    padding-inline: 0;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+}

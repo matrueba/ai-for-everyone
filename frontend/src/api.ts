@@ -68,3 +68,74 @@ export async function fetchAttention(sentenceA: string, sentenceB: string | null
   }
   return res.json();
 }
+
+/* ── "Train the models" page ── */
+
+export type TrainingProblem = "regression" | "classification";
+export type DatasetPart = "train" | "validation" | "test";
+
+export interface TrainingDataset {
+  records: number;
+  /** First records only, as a preview. */
+  X: number[][];
+  y: number[];
+}
+
+export interface TrainingRequest {
+  train_percent: number;
+  validation_percent: number;
+  learning_rate: number;
+  epochs: number;
+  batch_size: number;
+  l2: number;
+}
+
+export interface RegressionMetrics {
+  mae: number;
+  rmse: number;
+  r2: number;
+}
+
+/** A metric is null when it is undefined (division by zero). */
+export interface ClassificationMetrics {
+  accuracy: number;
+  precision: number | null;
+  recall: number | null;
+  f1: number | null;
+  confusion: { tp: number; tn: number; fp: number; fn: number };
+}
+
+export interface PartResult {
+  metrics: RegressionMetrics | ClassificationMetrics;
+  /** The rest are a sample of the set; the metrics cover all of it. */
+  X: number[][];
+  actual: number[];
+  /** Predicted value, or probability of the positive class. */
+  predicted: number[];
+}
+
+export interface TrainingResponse {
+  /** Cost along the run; `epoch` is fractional, 0 being the untrained model. */
+  history: { epoch: number; cost: number }[];
+  diverged: boolean;
+  /** Null when training diverged, like `model`. */
+  results: Record<DatasetPart, PartResult> | null;
+  /** Parameters for inputs in their real units. */
+  model: { weights: number[]; bias: number } | null;
+}
+
+export async function fetchTrainingDataset(problem: TrainingProblem): Promise<TrainingDataset> {
+  const res = await fetch(`${API_BASE}/api/model-training/${problem}/dataset`);
+  if (!res.ok) throw new Error("Failed to fetch the training dataset");
+  return res.json();
+}
+
+export async function trainModel(problem: TrainingProblem, request: TrainingRequest): Promise<TrainingResponse> {
+  const res = await fetch(`${API_BASE}/api/model-training/${problem}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  if (!res.ok) throw new Error("Failed to train the model");
+  return res.json();
+}

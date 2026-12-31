@@ -14,6 +14,7 @@ export type PageId =
     | "inference"
     | "neural-network"
     | "evaluation"
+    | "model-training"
     | "unsupervised-intro"
     | "clustering"
     | "dimensionality-reduction"
@@ -48,6 +49,9 @@ export interface InferenceScenarioCopy {
 }
 
 export type InferenceScenarios = Record<InferenceScenarioId, InferenceScenarioCopy>;
+
+/** Metrics with a goal in the "Train the models" page. */
+export type GoalMetric = "mae" | "rmse" | "r2" | "f1";
 
 /** Captions of the step-by-step forward-pass animation. */
 export type NNStepCaptions = Record<1 | 2 | 3 | 4 | 5, string>;

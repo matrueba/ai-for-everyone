@@ -320,7 +320,7 @@ export const gradient: Dict["gradient"] = {
                     In logistic regression we do not use Mean Squared Error but{" "}
                     <strong>Binary Cross-Entropy (Log Loss)</strong>. This function heavily penalizes errors made with
                     high confidence. For example, predicting a probability of 0.01 when the true class is 1 produces an
-                    exponentially large penalty.
+                    very large penalty.
                 </>
             ),
         },

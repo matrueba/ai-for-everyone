@@ -6,6 +6,8 @@ from backend.api.models import (
     ModelInfo,
     GradientDescentRequest,
     InferenceRequest,
+    ModelTrainingRequest,
+    TrainingProblem,
     MAX_ITERATIONS,
     MAX_LEARNING_RATE,
 )
@@ -22,6 +24,7 @@ from backend.api.backprop import (
     generate_adam_3d,
     run_gradient_descent_matrix
 )
+from backend.api.model_training import train_model
 from backend.api.neural_net import train_playground_network
 
 class APIHandler:
@@ -56,6 +59,8 @@ class APIHandler:
         self.app.post("/api/predict")(self.predict)
         self.app.get("/api/inference-scenario")(self.get_inference_scenario)
         self.app.get("/api/nn-playground")(self.get_nn_playground)
+        self.app.get("/api/model-training/{problem}/dataset")(self.get_training_dataset)
+        self.app.post("/api/model-training/{problem}")(self.run_model_training)
 
     def load_model(self):
         config_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "config", "transformer.json"))
@@ -76,6 +81,11 @@ class APIHandler:
                 self.trained_linear_models = json.load(f)
         else:
             self.trained_linear_models = {}
+
+        # Synthetic datasets of the "Train the models" page (see backend/datasets/generate.py)
+        datasets_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "datasets", "model_training.json"))
+        with open(datasets_path, "r") as f:
+            self.training_datasets = json.load(f)
 
         # Train the tiny MLP for the neuron-activation playground (deterministic seed, <1s)
         self.nn_playground = train_playground_network()
@@ -168,6 +178,15 @@ class APIHandler:
 
     def get_nn_playground(self):
         return self.nn_playground
+
+    def get_training_dataset(self, problem: TrainingProblem):
+        """Size and first records of the dataset; the page does not need the rest."""
+        dataset = self.training_datasets[problem]
+        return {"records": len(dataset["X"]), "X": dataset["X"][:10], "y": dataset["y"][:10]}
+
+    def run_model_training(self, problem: TrainingProblem, req: ModelTrainingRequest):
+        dataset = self.training_datasets[problem]
+        return train_model(problem, dataset["X"], dataset["y"], sensors=dataset.get("sensors"), **req.model_dump())
 
     def get_inference_scenario(self, scenario: str = "generic"):
         if scenario not in self.trained_linear_models:

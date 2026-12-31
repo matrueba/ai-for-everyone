@@ -7,6 +7,7 @@ import { inference } from "./inference";
 import { neuralnet } from "./neuralnet";
 import { visualizer } from "./visualizer";
 import { evaluation } from "./evaluation";
+import { modelTraining } from "./modelTraining";
 import { unsupervised } from "./unsupervised";
 
 export const es = {
@@ -19,5 +20,6 @@ export const es = {
     neuralnet,
     visualizer,
     evaluation,
+    modelTraining,
     unsupervised,
 };
