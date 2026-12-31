@@ -1,0 +1,244 @@
+.tabs {
+  margin-top: var(--space-4);
+}
+
+.lab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.question {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.figure,
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.note {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* ── Plots ── */
+.plot {
+  display: block;
+  user-select: none;
+}
+
+.gridLine {
+  stroke: var(--border-default);
+}
+
+.tick {
+  font-size: 11px;
+  fill: var(--text-tertiary);
+}
+
+.axisLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-tertiary);
+}
+
+.modelLine {
+  stroke: var(--accent-indigo);
+  stroke-width: 2.5;
+}
+
+.meanLine {
+  stroke: var(--accent-green);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.error {
+  stroke: var(--accent-red);
+  stroke-width: 2;
+}
+
+.meanError {
+  stroke: var(--accent-green);
+  stroke-width: 2;
+}
+
+.square {
+  fill: color-mix(in srgb, var(--accent-red) 16%, transparent);
+  stroke: color-mix(in srgb, var(--accent-red) 45%, transparent);
+}
+
+.errorLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--accent-red);
+  /* Halo, so the number stays readable over the line. */
+  paint-order: stroke;
+  stroke: var(--surface-card);
+  stroke-width: 4px;
+}
+
+.point {
+  fill: var(--surface-card);
+  stroke: var(--text-primary);
+  stroke-width: 3;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.point:hover {
+  fill: var(--surface-sunken);
+}
+
+.point:focus-visible {
+  outline: 3px solid var(--accent-indigo);
+  outline-offset: 2px;
+}
+
+/* ── Threshold ── */
+.thresholdPlot {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.positiveZone {
+  fill: color-mix(in srgb, var(--accent-indigo) 9%, transparent);
+}
+
+.threshold {
+  stroke: var(--accent-indigo);
+  stroke-width: 3;
+}
+
+.rowLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.patient {
+  fill: var(--tone);
+  transition: fill var(--duration-fast) ease;
+}
+
+/* A lighter grey than the neutral tone, so the coloured patients stand out. */
+.patient[data-tone="neutral"],
+.legend > li[data-tone="neutral"] {
+  --tone: var(--text-muted);
+}
+
+/* ── Patients grid ── */
+.waffle {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.waffle > span {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--tone);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.legend > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend > li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+/* ── Bars ── */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bars dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bars dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6ch;
+  gap: var(--space-3);
+  align-items: center;
+  margin: 0;
+}
+
+.track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone);
+}
+
+.barValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-primary);
+}

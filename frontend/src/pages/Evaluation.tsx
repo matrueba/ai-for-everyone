@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Page, PageHeader } from "../components/ui/Page";
 import ComingSoon from "../components/ui/ComingSoon";
+import SplitContent from "../components/evaluation/SplitContent";
+import MetricsContent from "../components/evaluation/MetricsContent";
+import HyperparametersContent from "../components/evaluation/HyperparametersContent";
 import NextStep from "../components/ui/NextStep";
 import Tabs from "../components/ui/Tabs";
 import type { IconName } from "../components/ui/Icon";
@@ -8,11 +11,11 @@ import { useT } from "../i18n";
 
 type Tab = "split" | "metrics" | "hyperparameters" | "regularization";
 
-/** Topics in teaching order; their position is the number shown on the tab. */
-const TOPICS: { id: Tab; icon: IconName }[] = [
-  { id: "split", icon: "layers" },
-  { id: "metrics", icon: "target" },
-  { id: "hyperparameters", icon: "sliders" },
+/** Topics in teaching order; their position is the number shown on the tab. The ones without content show a placeholder. */
+const TOPICS: { id: Tab; icon: IconName; Content?: React.FC }[] = [
+  { id: "split", icon: "layers", Content: SplitContent },
+  { id: "metrics", icon: "target", Content: MetricsContent },
+  { id: "hyperparameters", icon: "sliders", Content: HyperparametersContent },
   { id: "regularization", icon: "scale" },
 ];
 
@@ -37,7 +40,11 @@ const Evaluation: React.FC = () => {
         }
       />
 
-      <ComingSoon key={topic.id} icon={topic.icon} title={t.tabs[topic.id]} />
+      {topic.Content ? (
+        <topic.Content />
+      ) : (
+        <ComingSoon key={topic.id} icon={topic.icon} title={t.tabs[topic.id]} />
+      )}
 
       <NextStep from="evaluation" />
     </Page>
