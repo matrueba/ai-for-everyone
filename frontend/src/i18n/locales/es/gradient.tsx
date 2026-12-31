@@ -325,7 +325,7 @@ export const gradient = {
                     En regresión logística no usamos el Error Cuadrático Medio, sino la{" "}
                     <strong>Entropía Cruzada Binaria (Log Loss)</strong>. Esta función penaliza fuertemente a los
                     errores cometidos con alta confianza. Por ejemplo, predecir una probabilidad de 0,01 cuando la clase
-                    real es 1 genera una penalización exponencialmente grande.
+                    real es 1 genera una penalización muy grande.
                 </>
             ),
         },
