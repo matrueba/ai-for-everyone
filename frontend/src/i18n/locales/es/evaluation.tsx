@@ -151,6 +151,83 @@ export const evaluation = {
         },
     },
 
+    regularization: {
+        overfitting: {
+            heading: "Sobreajuste y regularización",
+            p1: "Otra pregunta fundamental que puede surgir en este punto es: si las métricas en el set de entrenamiento han sido buenas, ¿por qué es importante el set de validación?",
+            p2: "Para responder, imaginemos el siguiente ejemplo. Entrenamos un modelo que predice si un motor fallará cuando se ponga en producción y sus métricas en el set de entrenamiento, como el F1-Score, son muy altas. Parece que funciona realmente bien. Sin embargo, al probarlo con el set de validación, observamos que sus métricas se desploman.",
+            p3: (
+                <>
+                    ¿Qué ha pasado? La respuesta es un problema denominado <strong>sobreajuste (overfitting)</strong>.
+                    Nuestro modelo no ha aprendido realmente de los datos, sino que los ha "memorizado". Por eso falla con
+                    datos que no están en el set de entrenamiento.
+                </>
+            ),
+            p4: "Aquí reside la importancia del set de validación: las métricas aplicadas a este set nos dirán si el modelo está generalizando bien.",
+        },
+
+        technique: {
+            heading: "¿Cómo lo evitamos?",
+            p1: (
+                <>
+                    Para evitar este problema existe un conjunto de técnicas denominado <strong>regularización</strong>. Su
+                    objetivo es evitar que el modelo memorice el ruido de los datos y conseguir que generalice mejor. Entre
+                    ellas destacan <strong>L1</strong>, <strong>L2</strong> y, en el caso de las redes neuronales,{" "}
+                    <strong>dropout</strong>.
+                </>
+            ),
+            p2: (
+                <>
+                    Por simplicidad, en esta sección exploraremos únicamente la regularización L2, también conocida como{" "}
+                    <strong>Ridge</strong>. Esta técnica añade una penalización a la función de coste durante el
+                    entrenamiento que crece con el tamaño de los pesos. Así, el modelo evita los pesos muy grandes, que
+                    suelen hacerlo demasiado sensible a pequeños cambios en los datos.
+                </>
+            ),
+            regression: "Regresión",
+            classification: "Clasificación",
+            terms: "El primer término es la función de coste que ya conoces y el segundo, la penalización. El bias normalmente no se penaliza.",
+            lambda: (
+                <>
+                    La <strong>intensidad (λ)</strong> es el hiperparámetro que controla la regularización. Si vale 0, no hay
+                    penalización; cuanto mayor es, más se reducen los pesos.
+                </>
+            ),
+        },
+
+        balance: {
+            heading: "El equilibrio",
+            p1: "Al aplicar regularización, aceptamos un error algo mayor en el set de entrenamiento a cambio de una mejor generalización con datos que el modelo no conoce.",
+            p2: (
+                <>
+                    Si nos excedemos, provocaremos el problema contrario: el <strong>subajuste (underfitting)</strong>.
+                    Habremos penalizado tanto los pesos que el error se disparará incluso en el set de entrenamiento.
+                </>
+            ),
+            table: {
+                situation: "Situación",
+                training: "Error en entrenamiento",
+                validation: "Error en validación",
+                high: "Alto",
+                low: "Bajo",
+                underfitting: "Subajuste",
+                good: "Buen ajuste",
+                overfitting: "Sobreajuste",
+            },
+        },
+
+        test: {
+            heading: "La prueba de fuego: el set de test",
+            p1: "Por último, no podemos olvidar nuestro set de test. Como no ha formado parte del entrenamiento ni de la validación, es el examen definitivo para evaluar el desempeño.",
+            p2: "Si las métricas son buenas, podremos concluir que nuestro modelo generaliza bien y que el entrenamiento ha sido un éxito. Si no, deberemos reevaluar aspectos como la calidad del set de datos, el algoritmo utilizado o el proceso de entrenamiento en conjunto.",
+        },
+
+        yourTurn: {
+            heading: "¡Ahora te toca a ti!",
+            body: "En la siguiente sección vas a poder entrenar modelos de regresión y clasificación desde cero: elegirás la división adecuada del set de datos y los hiperparámetros correctos, evaluarás las métricas y, en definitiva, visualizarás en profundidad cada paso del entrenamiento y del proceso de inferencia.",
+        },
+    },
+
     playground: {
         reset: "Restablecer",
 

@@ -152,6 +152,83 @@ export const evaluation: Dict["evaluation"] = {
         },
     },
 
+    regularization: {
+        overfitting: {
+            heading: "Overfitting and regularization",
+            p1: "Another fundamental question that may come up at this point is: if the metrics on the training set were good, why does the validation set matter?",
+            p2: "To answer it, let's imagine the following example. We train a model that predicts whether an engine will fail once it is put into production, and its metrics on the training set, such as the F1 score, are very high. It seems to work really well. However, when we try it on the validation set, we see its metrics plummet.",
+            p3: (
+                <>
+                    What happened? The answer is a problem called <strong>overfitting</strong>. Our model hasn't really
+                    learned from the data; it has "memorized" it. That is why it fails on data that isn't in the training
+                    set.
+                </>
+            ),
+            p4: "This is why the validation set matters: the metrics computed on it tell us whether the model is generalizing well.",
+        },
+
+        technique: {
+            heading: "How do we avoid it?",
+            p1: (
+                <>
+                    To avoid this problem there is a set of techniques known as <strong>regularization</strong>. Their goal
+                    is to keep the model from memorizing the noise in the data and to help it generalize better. The most
+                    notable ones include <strong>L1</strong>, <strong>L2</strong> and, for neural networks,{" "}
+                    <strong>dropout</strong>.
+                </>
+            ),
+            p2: (
+                <>
+                    For simplicity, in this section we will only explore L2 regularization, also known as{" "}
+                    <strong>Ridge</strong>. During training, this technique adds a penalty to the cost function that grows
+                    with the size of the weights. This way, the model avoids very large weights, which tend to make it too
+                    sensitive to small changes in the data.
+                </>
+            ),
+            regression: "Regression",
+            classification: "Classification",
+            terms: "The first term is the cost function you already know, and the second is the penalty. The bias is not normally penalized.",
+            lambda: (
+                <>
+                    The <strong>strength (λ)</strong> is the hyperparameter that controls regularization. If it is 0, there
+                    is no penalty; the larger it is, the more the weights shrink.
+                </>
+            ),
+        },
+
+        balance: {
+            heading: "Finding the balance",
+            p1: "When we apply regularization, we accept a slightly higher error on the training set in exchange for better generalization to data the model hasn't seen.",
+            p2: (
+                <>
+                    If we overdo it, we cause the opposite problem: <strong>underfitting</strong>. We will have penalized the
+                    weights so much that the error shoots up even on the training set.
+                </>
+            ),
+            table: {
+                situation: "Situation",
+                training: "Training error",
+                validation: "Validation error",
+                high: "High",
+                low: "Low",
+                underfitting: "Underfitting",
+                good: "Good fit",
+                overfitting: "Overfitting",
+            },
+        },
+
+        test: {
+            heading: "The acid test: the test set",
+            p1: "Finally, we can't forget our test set. Since it played no part in training or validation, it is the definitive exam for assessing performance.",
+            p2: "If the metrics are good, we can conclude that our model generalizes well and that training was a success. If not, we will need to reassess aspects such as the quality of the dataset, the algorithm used or the training process as a whole.",
+        },
+
+        yourTurn: {
+            heading: "Now it's your turn!",
+            body: "In the next section you will be able to train regression and classification models from scratch: you will choose the right dataset split and the right hyperparameters, evaluate the metrics and, ultimately, visualize in depth every step of training and of the inference process.",
+        },
+    },
+
     playground: {
         reset: "Reset",
 
