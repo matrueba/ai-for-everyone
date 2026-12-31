@@ -11,6 +11,7 @@ export const common: Dict["common"] = {
         inference: "Inference",
         "neural-network": "Neural Networks",
         evaluation: "Evaluation",
+        "model-training": "Train the models",
         "unsupervised-intro": "Introduction",
         clustering: "Clustering",
         "dimensionality-reduction": "Dimensionality reduction",
@@ -30,6 +31,8 @@ export const common: Dict["common"] = {
         closeMenu: "Close menu",
         closeSubmenu: "Close submenu",
         next: "Next step",
+        skipTo: "Or skip straight to",
+        recommended: "Recommended",
     },
 
     comingSoon: {

@@ -16,6 +16,7 @@ export const home = {
         "gradient-descent": "Mira cómo el algoritmo baja por la superficie de coste hasta el mínimo.",
         inference: "Usa modelos ya entrenados para predecir valores y clasificar en tiempo real.",
         evaluation: "Cómo medir si un modelo funciona bien con datos que nunca ha visto.",
+        "model-training": "Entrena desde cero modelos de regresión y clasificación con tus propias decisiones.",
         "unsupervised-intro": "Qué puede aprender un modelo cuando los datos no traen la respuesta.",
         clustering: "Cómo agrupar datos parecidos sin decirle al modelo qué grupos existen.",
         "dimensionality-reduction": "Cómo resumir muchas características en unas pocas sin perder lo importante.",

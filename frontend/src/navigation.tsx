@@ -37,7 +37,7 @@ export interface NavGroup {
  */
 export const NAV_GROUPS: NavGroup[] = [
     { id: "history", pages: ["history"] },
-    { id: "supervised", icon: "book", pages: ["train", "gradient-descent", "inference", "evaluation"] },
+    { id: "supervised", icon: "book", pages: ["train", "gradient-descent", "inference", "evaluation", "model-training"] },
     { id: "unsupervised", icon: "shapes", pages: ["unsupervised-intro", "clustering", "dimensionality-reduction"] },
     { id: "networks", pages: ["neural-network"] },
     { id: "advanced", pages: ["visualizer"] },
@@ -50,6 +50,7 @@ const ICONS: Record<PageId, IconName> = {
     "gradient-descent": "trendingDown",
     inference: "target",
     evaluation: "flask",
+    "model-training": "cpu",
     "unsupervised-intro": "compass",
     clustering: "cluster",
     "dimensionality-reduction": "compress",

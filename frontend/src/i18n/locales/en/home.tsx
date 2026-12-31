@@ -15,6 +15,7 @@ export const home: Dict["home"] = {
         "gradient-descent": "Watch the algorithm walk down the cost surface until it reaches the minimum.",
         inference: "Use already-trained models to predict values and classify in real time.",
         evaluation: "How to measure whether a model works well on data it has never seen.",
+        "model-training": "Train regression and classification models from scratch, making your own choices.",
         "unsupervised-intro": "What a model can learn when the data comes without the answer.",
         clustering: "How to group similar data without telling the model which groups exist.",
         "dimensionality-reduction": "How to summarize many features in just a few without losing what matters.",

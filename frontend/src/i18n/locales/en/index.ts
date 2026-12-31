@@ -8,6 +8,7 @@ import { inference } from "./inference";
 import { neuralnet } from "./neuralnet";
 import { visualizer } from "./visualizer";
 import { evaluation } from "./evaluation";
+import { modelTraining } from "./modelTraining";
 import { unsupervised } from "./unsupervised";
 
 export const en: Dict = {
@@ -20,5 +21,6 @@ export const en: Dict = {
     neuralnet,
     visualizer,
     evaluation,
+    modelTraining,
     unsupervised,
 };

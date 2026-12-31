@@ -7,6 +7,7 @@ import GradientDescent from "./pages/GradientDescent";
 import Inference from "./pages/Inference";
 import Train from "./pages/Train";
 import Evaluation from "./pages/Evaluation";
+import ModelTraining from "./pages/ModelTraining";
 import UnsupervisedIntro from "./pages/UnsupervisedIntro";
 import Clustering from "./pages/Clustering";
 import DimensionalityReduction from "./pages/DimensionalityReduction";
@@ -25,6 +26,7 @@ const PAGES: Record<PageId, React.FC> = {
   inference: Inference,
   "neural-network": NeuralNetwork,
   evaluation: Evaluation,
+  "model-training": ModelTraining,
   "unsupervised-intro": UnsupervisedIntro,
   clustering: Clustering,
   "dimensionality-reduction": DimensionalityReduction,

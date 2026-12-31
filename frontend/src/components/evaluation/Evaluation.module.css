@@ -199,4 +199,11 @@
     padding-inline: 0;
     font-size: var(--text-xs);
   }
+
+  /* Three-digit counts stay on one line. */
+  .matrix[data-compact] .cell {
+    padding-inline: 0;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
 }
